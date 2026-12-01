@@ -228,7 +228,73 @@ int findProduct(const vector<Product>& products, const string& id) {
 }
 
 // ===== T05 – isValidEvent, checkEventLine, loadEvents (Trien) =====
+bool isValidEvent(const string& ev) {
+    if (ev == "ENTER" || ev == "VIEW" || ev == "PICK" ||
+        ev == "RETURN" || ev == "PURCHASE" || ev == "EXIT") {
+        return true;
+    }
+    return false;
+}
 
+bool checkEventLine(const vector<string>& f, const vector<Product>& products, int& minutes, string& error) {
+    if (f.size() != 4) {
+        error = "expected 4 columns";
+        return false;
+    }
+    if (f[0] == "") {
+        error = "missing session_id";
+        return false;
+    }
+    if (!isValidEvent(f[2])) {
+        error = "unknown event " + f[2];
+        return false;
+    }
+    if (!toMinutes(f[1], minutes, error)) {
+        return false;
+    }
+    if (f[2] == "ENTER" || f[2] == "EXIT") {
+        return true;
+    }
+    if (f[3] == "" || f[3] == "-") {
+        error = "missing product_id for " + f[2];
+        return false;
+    }
+    if (findProduct(products, f[3]) == -1) {
+        error = "unknown product_id " + f[3];
+        return false;
+    }
+    return true;
+}
+
+// interests is filled by addInterest() in T09, so its name is left out here for now
+bool loadEvents(const string& path, const vector<Product>& products, vector<Session>& sessions, vector<Interest>&) {
+    ifstream fin(path);
+    if (!fin) {
+        cerr << "Error: cannot open " << path << endl;
+        return false;
+    }
+
+    string line;
+    getline(fin, line); // skip header
+    int lineNo = 1;
+
+    while (getline(fin, line)) {
+        lineNo = lineNo + 1;
+        if (line != "" && line != "\r") {
+            vector<string> fields = splitCsv(line);
+            int minutes = -1;
+            string error = "";
+
+            if (!checkEventLine(fields, products, minutes, error)) {
+                cerr << "Warning: customer_events.csv line " << lineNo << ": " << error << " -> skipped" << endl;
+            } else {
+                int idx = findOrCreateSession(sessions, fields[0]);
+                applyEvent(sessions[idx], fields[2], minutes, fields[3]);
+            }
+        }
+    }
+    return true;
+}
 // ===== T06 – findOrCreateSession, applyEvent (Kien) =====
 int findOrCreateSession(vector<Session>& sessions,
     const string& id) {
@@ -297,6 +363,12 @@ int main(int argc, char* argv[]) {
     }
 
     sortProducts(products);
-
+    vector<Session> sessions;
+    vector<Interest> interests;
+    ok = loadEvents(folder + "/customer_events.csv", products, sessions, interests);
+    if (!ok) {
+        return 1;
+    }
     return 0;
 }
+

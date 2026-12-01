@@ -12,10 +12,10 @@ Cách chạy:
 p2 <data_folder> [--export <file.csv>]
 ```
 
-- `<data_folder>`: thư mục dữ liệu trong đó có `products.csv`.
+- `<data_folder>`: thư mục dữ liệu, cần có `products.csv` và `customer_events.csv`. Chương trình không đọc `identity_links.csv`.
 - `--export <file.csv>`: tùy chọn, xuất bảng phiên ra tệp CSV.
 
-Biên dịch: `g++ src/main.cpp -o p2`.
+Biên dịch: `g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p2`.
 
 ## 2. Cấu trúc thư mục
 
@@ -98,7 +98,7 @@ main
 1. `main` kiểm tra tham số dòng lệnh. Thiếu thư mục dữ liệu thì in cách dùng và thoát.
 2. `loadProducts` đọc `products.csv`. Dòng sai số cột hoặc trùng `product_id` bị bỏ qua kèm cảnh báo.
 3. `sortProducts` sắp xếp danh sách sản phẩm theo `id`, để các bước sau tìm bằng `findProduct` (tìm nhị phân chỉ đúng trên danh sách đã sắp xếp).
-4. `loadEvents` đọc từng sự kiện, kiểm tra hợp lệ, cập nhật phiên (`Session`) và mức quan tâm (`Interest`).
+4. `loadEvents` đọc `customer_events.csv`, kiểm tra từng sự kiện, cập nhật phiên (`Session`) và mức quan tâm (`Interest`).
 5. `computeTotals` và `averageDwell` tính các số liệu tổng hợp.
 6. `sortInterest` sắp xếp sản phẩm theo mức quan tâm.
 7. `printReport` in toàn bộ báo cáo.

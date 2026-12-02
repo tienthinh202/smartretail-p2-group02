@@ -29,6 +29,24 @@ int findSession(const vector<Session>& sessions, const string& id) {
     return -1;
 }
 
+// The helpers below return false (FAIL) when the session is missing,
+// so the tests never read full[-1].
+bool hasNoExit(const vector<Session>& s, const string& id) {
+    int i = findSession(s, id);
+    if (i == -1) {
+        return false;
+    }
+    return s[i].enter != -1 && s[i].exit == -1;
+}
+
+bool hasNoEnter(const vector<Session>& s, const string& id) {
+    int i = findSession(s, id);
+    if (i == -1) {
+        return false;
+    }
+    return s[i].enter == -1;
+}
+
 bool sameSession(const vector<Session>& s, const string& id, int enter, int exit,
                  int views, int picks, int returns, int purchases) {
     int i = findSession(s, id);
@@ -90,9 +108,8 @@ int main() {
     loadEvents("data/full/customer_events.csv", fullProducts, full, interests);
     check("T05-18", "full: interleaved lines grouped into 120 sessions (TC02)", full.size() == 120);
     check("T05-19", "full: ANON-9013, 9047, 9088 have no EXIT (TC03)",
-          full[findSession(full, "ANON-9013")].exit == -1 && full[findSession(full, "ANON-9047")].exit == -1 &&
-          full[findSession(full, "ANON-9088")].exit == -1);
-    check("T05-20", "full: ANON-9060 has no ENTER (TC03)", full[findSession(full, "ANON-9060")].enter == -1);
+          hasNoExit(full, "ANON-9013") && hasNoExit(full, "ANON-9047") && hasNoExit(full, "ANON-9088"));
+    check("T05-20", "full: ANON-9060 has no ENTER (TC03)", hasNoEnter(full, "ANON-9060"));
     check("T05-21", "full: ANON-9005, 9071 enter and exit with zero counts (TC06)",
           sameSession(full, "ANON-9005", 695, 697, 0, 0, 0, 0) && sameSession(full, "ANON-9071", 1082, 1083, 0, 0, 0, 0));
 
@@ -102,5 +119,8 @@ int main() {
           loadEvents("data/edge/empty/customer_events.csv", products, empty, interests) && empty.size() == 0);
 
     cout << endl << "Result: " << passed << "/" << total << " tests passed" << endl;
+    if (passed != total) {
+        return 1;
+    }
     return 0;
 }

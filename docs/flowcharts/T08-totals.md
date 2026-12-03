@@ -133,3 +133,12 @@ FUNCTION computeTotals(sessions, REFERENCE t) RETURNS void
     RETURN
 END FUNCTION
 ```
+## 7. Flowcharts
+
+### 7.1 percent
+
+![Flowchart of percent](T08-percent.drawio.png)
+
+### 7.2 computeTotals
+
+![Flowchart of computeTotals](T08-computeTotals.drawio.png)

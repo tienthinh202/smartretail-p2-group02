@@ -270,6 +270,45 @@ int findOrCreateSession(vector<Session>& sessions,
 // ===== T07 – dwellTime, averageDwell (Kien) =====
 
 // ===== T08 – percent, computeTotals (Yen) =====
+double percent(int a, int b) {
+    if (b == 0) {
+        return 0.0;
+    }
+
+    return 100.0 * a / b;
+}
+
+void computeTotals(const vector<Session>& sessions, Totals& t) {
+    t.views = 0;
+    t.picks = 0;
+    t.returns = 0;
+    t.purchases = 0;
+    t.buyers = 0;
+    t.sessions = static_cast<int>(sessions.size());
+    t.viewToPick = 0.0;
+    t.pickToPurchase = 0.0;
+    t.conversion = 0.0;
+
+    size_t i = 0;
+    while (i < sessions.size()) {
+        t.views = t.views + sessions[i].views;
+        t.picks = t.picks + sessions[i].picks;
+        t.returns = t.returns + sessions[i].returns;
+        t.purchases = t.purchases + sessions[i].purchases;
+
+        if (sessions[i].purchases > 0) {
+            t.buyers = t.buyers + 1;
+        }
+
+        i = i + 1;
+    }
+
+    t.viewToPick = percent(t.picks, t.views);
+    t.pickToPurchase = percent(t.purchases, t.picks);
+    t.conversion = percent(t.buyers, t.sessions);
+
+    return;
+}
 
 // ===== T09 – findOrCreateInterest, addInterest (Kien) =====
 

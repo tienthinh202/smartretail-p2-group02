@@ -81,6 +81,7 @@ Full application tests with `data/sample`, `data/full`, and
 - Implementation under test: `src/main.cpp`.
 - Floating-point comparisons use an absolute tolerance of `0.000001`.
 - Percentages below are displayed to six decimal places; the functions do not round their results.
+- Tested commit: `c7ad46e` (implementation and test harness).
 
 Run from the repository root:
 

@@ -340,6 +340,33 @@ int findOrCreateSession(vector<Session>& sessions,
 // ===== T09 – findOrCreateInterest, addInterest (Kien) =====
 
 // ===== T10 – comesBefore, sortInterest (Tram) =====
+bool comesBefore(const Interest& a, const Interest& b){
+    if (a.score != b.score){
+        return a.score > b.score;
+    }
+    return a.productId < b.productId;
+}
+
+void sortInterest(vector<Interest>& v) {
+    int n = (int)v.size();
+    int i = 0;
+    while (i < n - 1){
+        int best = i;
+        int j = i + 1;
+        while (j < n) {
+            if (comesBefore(v[j], v[best])) {
+                best = j;
+            }
+            j = j + 1;
+        }
+        if (best != i) {
+            Interest temp = v[i];
+            v[i] = v[best];
+            v[best] = temp;
+        }
+        i = i + 1;
+    }
+}
 
 // ===== T11 – printSessionTable, printTotals (Yen) =====
 
@@ -371,4 +398,3 @@ int main(int argc, char* argv[]) {
     }
     return 0;
 }
-

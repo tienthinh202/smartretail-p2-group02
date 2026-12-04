@@ -80,6 +80,14 @@ Unit tests for `toMinutes`:
 g++ -std=c++17 -Wall -Wextra -pedantic tests/test_t02b.cpp -o bin/test_t02b
 ./bin/test_t02b
 ```
+
+Unit tests for `percent` and `computeTotals`:
+
+```bash
+mkdir -p bin
+g++ -std=c++17 -Wall -Wextra -pedantic tests/test_t08.cpp -o bin/test_t08
+./bin/test_t08
+```
  
 Test cases TC01–TC07 and their results are in [`tests/test_cases.md`](tests/test_cases.md). Flowcharts and pseudocode for every code task are in [`docs/flowcharts/`](docs/flowcharts/).
  

@@ -134,3 +134,53 @@ These are function-level tests calling `percent()` and `computeTotals()` from `s
 The harness constructs session counters directly. It verifies aggregation, buyer counting, division-by-zero handling, and resetting results between calls.
 
 Building `src/main.cpp` succeeded. Full application runs using CSV datasets were not performed as part of this T08 verification.
+
+## Function tests – T05
+
+- Tested on: 2026-12-02
+- Environment: Windows, g++ (MSYS2 UCRT64)
+- Related PR: #16
+- Test harness: `tests/test_t05.cpp`
+- Result: 22/22 tests passed.
+- Compilation: no errors or warnings with `-std=c++17 -Wall -Wextra -pedantic`.
+
+### How to run
+
+```bash
+g++ -std=c++17 -Wall -Wextra -pedantic tests/test_t05.cpp -o bin/test_t05
+./bin/test_t05
+```
+
+The harness reads `data/sample`, `data/full` and `data/edge/empty`, so run it from the repository root.
+The `Error:` and `Warning:` lines printed between the results are expected: T05-12 opens a missing file and T05-18 reads `data/full`, which has bad lines.
+
+### Results
+
+| ID | Scenario | Expected | Actual | Pass/Fail |
+| --- | --- | --- | --- | --- |
+| T05-01 | `isValidEvent`: 6 valid events | true | true | PASS |
+| T05-02 | `isValidEvent`: `SCAN` | false | false | PASS |
+| T05-03 | `isValidEvent`: lower case `enter` | false | false | PASS |
+| T05-04 | `ENTER` with product `-`, `10:01` | true, minutes = 601 | true, 601 | PASS |
+| T05-05 | `VIEW P001` | true | true | PASS |
+| T05-06 | 3 columns | false, "expected 4 columns" | same | PASS |
+| T05-07 | empty session_id | false, "missing session_id" | same | PASS |
+| T05-08 | `SCAN` (TC04) | false, "unknown event SCAN" | same | PASS |
+| T05-09 | `25:61` (TC04) | false, "Hour must be between 00 and 23" | same | PASS |
+| T05-10 | `PICK` with `-` (TC04) | false, "missing product_id for PICK" | same | PASS |
+| T05-11 | `P999` (TC04) | false, "unknown product_id P999" | same | PASS |
+| T05-12 | missing `customer_events.csv` | `loadEvents` returns false | false | PASS |
+| T05-13 | `data/sample` | 4 sessions | 4 | PASS |
+| T05-14 | ANON-8821 (section 6) | 10:01–10:16, V3 K2 R1 B1 | same | PASS |
+| T05-15 | ANON-8822 (section 6) | 10:20–10:31, V2 K0 R0 B0 | same | PASS |
+| T05-16 | ANON-8823 (section 6) | 11:02–11:15, V1 K1 R0 B1 | same | PASS |
+| T05-17 | ANON-8824 (section 6) | 11:40–11:48, V1 K0 R0 B0 | same | PASS |
+| T05-18 | `data/full` interleaved lines (TC02) | 120 sessions | 120 | PASS |
+| T05-19 | ANON-9013, 9047, 9088 (TC03) | exit = -1 | -1 | PASS |
+| T05-20 | ANON-9060 (TC03) | enter = -1 | -1 | PASS |
+| T05-21 | ANON-9005, 9071 (TC06) | zero counts | zero | PASS |
+| T05-22 | `data/edge/empty` (TC05) | 0 sessions, no crash | 0 | PASS |
+
+```text
+Result: 22/22 tests passed
+```

@@ -111,7 +111,7 @@ Test cases TC01–TC07 and their results are in [`tests/test_cases.md`](tests/te
 | T02b | Convert HH:MM to minutes (code) | `toMinutes()` | Yến | Triển | yes | [#7](https://github.com/tienthinh202/smartretail-p2-group02/pull/7) |
 | T03 | Structs + read products.csv + main | `splitCsv()`, `containsProduct()`, `loadProducts()`, `main()` | Triển | Trâm | yes | [#8](https://github.com/tienthinh202/smartretail-p2-group02/pull/8) |
 | T04 | Sort + recursive binary search | `sortProducts()`, `binarySearch()`, `findProduct()` | Trâm | Kiên | yes | [#10](https://github.com/tienthinh202/smartretail-p2-group02/pull/10) |
-| T05 | Read and validate customer_events.csv | `isValidEvent()`, `checkEventLine()`, `loadEvents()` | Triển | Yến | yes | |
+| T05 | Read and validate customer_events.csv | `isValidEvent()`, `checkEventLine()`, `loadEvents()` | Triển | Yến | yes | [#16](https://github.com/tienthinh202/smartretail-p2-group02/pull/16) |
 | T06 | Group events into sessions | `findOrCreateSession()`, `applyEvent()` | Kiên | Triển | yes | [#12](https://github.com/tienthinh202/smartretail-p2-group02/pull/12) |
 | T07 | Dwell time + average | `dwellTime()`, `averageDwell()` | Kiên | Trâm | yes | |
 | T08 | Conversion rates + store totals | `percent()`, `computeTotals()` | Yến | Kiên | yes | [#17](https://github.com/tienthinh202/smartretail-p2-group02/pull/17) |
@@ -123,7 +123,7 @@ Test cases TC01–TC07 and their results are in [`tests/test_cases.md`](tests/te
 | T14 | Test cases TC01–TC07 (Expected) | `tests/test_cases.md`, `tests/expected/`, `tests/run_tests.sh` | Yến | Trâm | not needed | |
 | T15 | Architecture document | `docs/architecture.md` | Trâm | Triển | not needed | [#15](https://github.com/tienthinh202/smartretail-p2-group02/pull/15) |
 | T16 | Slides | `docs/slides.pdf` | Kiên | Triển | not needed | |
-| T17 | README sections + AI declaration | `README.md`, `.gitignore` | Triển | Kiên | not needed | |
+| T17 | README sections + AI declaration | `README.md`, `.gitignore` | Triển | Kiên | not needed | [#14](https://github.com/tienthinh202/smartretail-p2-group02/pull/14) |
 | T18 | Run all tests, fill Actual + Pass/Fail | `tests/test_cases.md` | Yến | Kiên | not needed | |
  
 ## 7. AI use and references

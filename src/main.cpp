@@ -408,6 +408,10 @@ int main(int argc, char* argv[]) {
     if (!ok) {
         return 1;
     }
+
+    Totals totals;
+    computeTotals(sessions, totals);
+
     return 0;
 }
 

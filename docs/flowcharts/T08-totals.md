@@ -113,7 +113,7 @@ FUNCTION computeTotals(sessions, REFERENCE t) RETURNS void
     t.conversion ← 0.0
 
     i ← 0
-    WHILE i < SIZE(sessions)
+    WHILE i < SIZE(sessions) DO
         t.views ← t.views + sessions[i].views
         t.picks ← t.picks + sessions[i].picks
         t.returns ← t.returns + sessions[i].returns

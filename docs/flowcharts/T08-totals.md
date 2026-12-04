@@ -142,3 +142,9 @@ END FUNCTION
 ### 7.2 computeTotals
 
 ![Flowchart of computeTotals](T08-computeTotals.drawio.png)
+
+### 7.3 main
+
+The main function calls computeTotals after loadEvents succeeds.
+
+![Main flowchart with computeTotals](T08-main.drawio.png)

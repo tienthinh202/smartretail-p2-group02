@@ -116,7 +116,7 @@ Test cases TC01–TC07 and their results are in [`tests/test_cases.md`](tests/te
 | T07 | Dwell time + average | `dwellTime()`, `averageDwell()` | Kiên | Trâm | yes | |
 | T08 | Conversion rates + store totals | `percent()`, `computeTotals()` | Yến | Kiên | yes | |
 | T09 | Interest score per product | `findOrCreateInterest()`, `addInterest()` | Kiên | Yến | yes | |
-| T10 | Sort interest scores | `comesBefore()`, `sortInterest()` | Trâm | Triển | yes | |
+| T10 | Sort interest scores | `comesBefore()`, `sortInterest()` | Trâm | Triển | yes | [#20](https://github.com/tienthinh202/smartretail-p2-group02/pull/20) |
 | T11 | Print session table + totals | `printSessionTable()`, `printTotals()` | Yến | Trâm | yes | |
 | T12 | Print session detail + interest + report | `joinList()`, `printSessionDetail()`, `explainInterest()`, `printInterest()`, `printReport()` | Trâm | Yến | yes | |
 | T13 | Extension `--export` | `exportCsv()` | Triển | Kiên | yes | |

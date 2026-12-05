@@ -81,7 +81,7 @@ Full application tests with `data/sample`, `data/full`, and
 - Implementation under test: `src/main.cpp`.
 - Floating-point comparisons use an absolute tolerance of `0.000001`.
 - Percentages below are displayed to six decimal places; the functions do not round their results.
-- Tested commit: `c7ad46e` (implementation and test harness).
+- Tested commit: `fb232a9` (implementation and test harness).
 
 Run from the repository root:
 
@@ -121,7 +121,7 @@ All cases run together using `/tmp/test_t08`. Case IDs below match the harness o
 | T08-14 | Returns counted separately; rates are not capped | `/tmp/test_t08`, case 14: `[(2,3,2,4)]` | `(2,3,2,4,1,1; 150.000000,133.333333,100.000000)` | `(2,3,2,4,1,1; 150.000000,133.333333,100.000000)` | PASS |
 | T08-15 | Include sessions regardless of timestamps | `/tmp/test_t08`, case 15: `[(2,1,0,1),(2,1,0,0)]`; first has `enter=exit=-1`, second has `enter=600, exit=500` | `(4,2,0,1,1,2; 50.000000,50.000000,50.000000)` | `(4,2,0,1,1,2; 50.000000,50.000000,50.000000)` | PASS |
 
-Actual values were transcribed from the test run on 2026-12-03.
+Actual values were confirmed by rerunning all 15 tests on 2026-12-05 at commit `fb232a9`.
 
 ```text
 Result: 15/15 tests passed
@@ -133,7 +133,23 @@ These are function-level tests calling `percent()` and `computeTotals()` from `s
 
 The harness constructs session counters directly. It verifies aggregation, buyer counting, division-by-zero handling, and resetting results between calls.
 
-Building `src/main.cpp` succeeded. Full application runs using CSV datasets were not performed as part of this T08 verification.
+Building `src/main.cpp` with `-std=c++17 -Wall -Wextra -pedantic` succeeded with no compiler warnings.
+
+### Application smoke checks
+
+Run on 2026-12-05 after adding the `computeTotals(sessions, totals)` call to `main()`.
+
+| Command | Observed result | Exit code |
+| --- | --- | --- |
+| `/tmp/smartretail-app data/sample` | No warnings | 0 |
+| `/tmp/smartretail-app data/full` | 6 data warnings; invalid rows skipped | 0 |
+| `/tmp/smartretail-app data/edge/empty` | No warnings | 0 |
+| `/tmp/smartretail-app data/edge/dirty` | No warnings | 0 |
+| `/tmp/smartretail-app data/nonexistent_t08` | Error: cannot open data/nonexistent_t08/products.csv | 1 |
+
+The six warnings for `data/full` concern an incorrect column count, duplicate product ID P005, unknown event SCAN, unknown product ID P999, an invalid hour, and PICK without a product ID.
+
+These checks verify application execution and error handling. They do not verify printed report values; totals and rates are checked by the 15 function-level tests above.
 
 ## Function tests – T05
 

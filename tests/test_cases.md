@@ -73,6 +73,83 @@ These are function-level tests calling `toMinutes()` from
 Full application tests with `data/sample`, `data/full`, and
 `data/edge` have not been run as part of this verification.
 
+## T08 — percent and computeTotals
+### Test setup
+
+- Environment: macOS, clang++, C++17.
+- Test harness: `tests/test_t08.cpp`.
+- Implementation under test: `src/main.cpp`.
+- Floating-point comparisons use an absolute tolerance of `0.000001`.
+- Percentages below are displayed to six decimal places; the functions do not round their results.
+- Tested commit: `fb232a9` (implementation and test harness).
+
+Run from the repository root:
+
+```bash
+clang++ -std=c++17 -Wall -Wextra -pedantic src/main.cpp -o /tmp/smartretail-app &&
+clang++ -std=c++17 -Wall -Wextra -pedantic tests/test_t08.cpp -o /tmp/test_t08 &&
+/tmp/test_t08
+```
+
+### Input and output notation
+
+Each input session is written as `(views, picks, returns, purchases)`.
+
+For `computeTotals`, results are listed in this order:
+
+`(views, picks, returns, purchases, buyers, sessions; viewToPick, pickToPurchase, conversion)`
+
+All cases run together using `/tmp/test_t08`. Case IDs below match the harness output.
+
+### Results
+
+| ID | Scenario | Input (command) | Expected | Actual | Pass/Fail |
+| --- | --- | --- | --- | --- | --- |
+| T08-01 | Zero numerator and denominator | `/tmp/test_t08`, case 01: `percent(0, 0)` | `0.000000` | `0.000000` | PASS |
+| T08-02 | Nonzero numerator, zero denominator | `/tmp/test_t08`, case 02: `percent(5, 0)` | `0.000000` | `0.000000` | PASS |
+| T08-03 | Zero numerator | `/tmp/test_t08`, case 03: `percent(0, 5)` | `0.000000` | `0.000000` | PASS |
+| T08-04 | Fractional percentage | `/tmp/test_t08`, case 04: `percent(1, 3)` | `33.333333` | `33.333333` | PASS |
+| T08-05 | Exactly 100 percent | `/tmp/test_t08`, case 05: `percent(4, 4)` | `100.000000` | `100.000000` | PASS |
+| T08-06 | Percentage above 100 | `/tmp/test_t08`, case 06: `percent(3, 2)` | `150.000000` | `150.000000` | PASS |
+| T08-07 | Empty session list | `/tmp/test_t08`, case 07: `[]` | `(0,0,0,0,0,0; 0.000000,0.000000,0.000000)` | `(0,0,0,0,0,0; 0.000000,0.000000,0.000000)` | PASS |
+| T08-08 | One inactive session still counts | `/tmp/test_t08`, case 08: `[(0,0,0,0)]` | `(0,0,0,0,0,1; 0.000000,0.000000,0.000000)` | `(0,0,0,0,0,1; 0.000000,0.000000,0.000000)` | PASS |
+| T08-09 | Multiple purchases count as one buyer | `/tmp/test_t08`, case 09: `[(8,4,1,2)]` | `(8,4,1,2,1,1; 50.000000,50.000000,100.000000)` | `(8,4,1,2,1,1; 50.000000,50.000000,100.000000)` | PASS |
+| T08-10 | Mixed sessions; calculate rates from aggregate counts | `/tmp/test_t08`, case 10: `[(4,2,1,1),(2,1,0,1),(1,0,0,0),(0,0,0,0)]` | `(7,3,1,2,2,4; 42.857143,66.666667,50.000000)` | `(7,3,1,2,2,4; 42.857143,66.666667,50.000000)` | PASS |
+| T08-11 | Repeated call does not accumulate old totals | `/tmp/test_t08`, case 11: repeat case 10 using the same `t` | `(7,3,1,2,2,4; 42.857143,66.666667,50.000000)` | `(7,3,1,2,2,4; 42.857143,66.666667,50.000000)` | PASS |
+| T08-12 | Empty input clears all previous results | `/tmp/test_t08`, case 12: `[]`, reusing `t` from case 11 | `(0,0,0,0,0,0; 0.000000,0.000000,0.000000)` | `(0,0,0,0,0,0; 0.000000,0.000000,0.000000)` | PASS |
+| T08-13 | Zero views and picks with a purchase | `/tmp/test_t08`, case 13: `[(0,0,0,1)]` | `(0,0,0,1,1,1; 0.000000,0.000000,100.000000)` | `(0,0,0,1,1,1; 0.000000,0.000000,100.000000)` | PASS |
+| T08-14 | Returns counted separately; rates are not capped | `/tmp/test_t08`, case 14: `[(2,3,2,4)]` | `(2,3,2,4,1,1; 150.000000,133.333333,100.000000)` | `(2,3,2,4,1,1; 150.000000,133.333333,100.000000)` | PASS |
+| T08-15 | Include sessions regardless of timestamps | `/tmp/test_t08`, case 15: `[(2,1,0,1),(2,1,0,0)]`; first has `enter=exit=-1`, second has `enter=600, exit=500` | `(4,2,0,1,1,2; 50.000000,50.000000,50.000000)` | `(4,2,0,1,1,2; 50.000000,50.000000,50.000000)` | PASS |
+
+Actual values were confirmed by rerunning all 15 tests on 2026-12-05 at commit `fb232a9`.
+
+```text
+Result: 15/15 tests passed
+```
+
+### Scope
+
+These are function-level tests calling `percent()` and `computeTotals()` from `src/main.cpp`.
+
+The harness constructs session counters directly. It verifies aggregation, buyer counting, division-by-zero handling, and resetting results between calls.
+
+Building `src/main.cpp` with `-std=c++17 -Wall -Wextra -pedantic` succeeded with no compiler warnings.
+
+### Application smoke checks
+
+Run on 2026-12-05 after adding the `computeTotals(sessions, totals)` call to `main()`.
+
+| Command | Observed result | Exit code |
+| --- | --- | --- |
+| `/tmp/smartretail-app data/sample` | No warnings | 0 |
+| `/tmp/smartretail-app data/full` | 6 data warnings; invalid rows skipped | 0 |
+| `/tmp/smartretail-app data/edge/empty` | No warnings | 0 |
+| `/tmp/smartretail-app data/edge/dirty` | No warnings | 0 |
+| `/tmp/smartretail-app data/nonexistent_t08` | Error: cannot open data/nonexistent_t08/products.csv | 1 |
+
+The six warnings for `data/full` concern an incorrect column count, duplicate product ID P005, unknown event SCAN, unknown product ID P999, an invalid hour, and PICK without a product ID.
+
+These checks verify application execution and error handling. They do not verify printed report values; totals and rates are checked by the 15 function-level tests above.
 
 ## Function tests – T05
 

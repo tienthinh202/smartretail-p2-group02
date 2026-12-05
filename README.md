@@ -80,6 +80,14 @@ Unit tests for `toMinutes`:
 g++ -std=c++17 -Wall -Wextra -pedantic tests/test_t02b.cpp -o bin/test_t02b
 ./bin/test_t02b
 ```
+
+Unit tests for `percent` and `computeTotals`:
+
+```bash
+mkdir -p bin
+g++ -std=c++17 -Wall -Wextra -pedantic tests/test_t08.cpp -o bin/test_t08
+./bin/test_t08
+```
  
 Test cases TC01–TC07 and their results are in [`tests/test_cases.md`](tests/test_cases.md). Flowcharts and pseudocode for every code task are in [`docs/flowcharts/`](docs/flowcharts/).
  
@@ -114,7 +122,7 @@ Test cases TC01–TC07 and their results are in [`tests/test_cases.md`](tests/te
 | T05 | Read and validate customer_events.csv | `isValidEvent()`, `checkEventLine()`, `loadEvents()` | Triển | Yến | yes | [#16](https://github.com/tienthinh202/smartretail-p2-group02/pull/16) |
 | T06 | Group events into sessions | `findOrCreateSession()`, `applyEvent()` | Kiên | Triển | yes | [#12](https://github.com/tienthinh202/smartretail-p2-group02/pull/12) |
 | T07 | Dwell time + average | `dwellTime()`, `averageDwell()` | Kiên | Trâm | yes | |
-| T08 | Conversion rates + store totals | `percent()`, `computeTotals()` | Yến | Kiên | yes | |
+| T08 | Conversion rates + store totals | `percent()`, `computeTotals()` | Yến | Kiên | yes | [#17](https://github.com/tienthinh202/smartretail-p2-group02/pull/17) |
 | T09 | Interest score per product | `findOrCreateInterest()`, `addInterest()` | Kiên | Yến | yes | |
 | T10 | Sort interest scores | `comesBefore()`, `sortInterest()` | Trâm | Triển | yes | [#20](https://github.com/tienthinh202/smartretail-p2-group02/pull/20) |
 | T11 | Print session table + totals | `printSessionTable()`, `printTotals()` | Yến | Trâm | yes | |
@@ -137,7 +145,7 @@ The shared design in [`docs/flowcharts/00-thiet-ke-chung.md`](docs/flowcharts/00
 | Member | Tool | What it was used for | Parts affected |
 | --- | --- | --- | --- |
 | Triển | Claude (Anthropic) | Planning the task split; guidance on Git/GitHub workflow; suggesting the struct layout, `splitCsv`, `containsProduct`, `loadProducts` and `main` for T03; drawing the T03 flowcharts; reviewing teammates' PRs; drafting this README | T01, T03, T17, review comments. Code was typed, built and tested by Triển |
-| Yến | Declared per PR | Each PR states the tool and the part it suggested in its "AI tools / references" section | T02a, T02b: see [#3](https://github.com/tienthinh202/smartretail-p2-group02/pull/3), [#7](https://github.com/tienthinh202/smartretail-p2-group02/pull/7), [#13](https://github.com/tienthinh202/smartretail-p2-group02/pull/13) |
+| Yến | Declared per PR | Each PR states the tool and the part it suggested in its "AI tools / references" section | T02a, T02b, T08: see [#3](https://github.com/tienthinh202/smartretail-p2-group02/pull/3), [#7](https://github.com/tienthinh202/smartretail-p2-group02/pull/7), [#13](https://github.com/tienthinh202/smartretail-p2-group02/pull/13), [#17](https://github.com/tienthinh202/smartretail-p2-group02/pull/17), [#19](https://github.com/tienthinh202/smartretail-p2-group02/pull/19) |
 | Trâm | Claude (Anthropic) | Suggesting code, pseudocode and flowcharts for T04 | T04. Code was read, built, tested and checked against the flowcharts by Trâm |
 | Kiên | Declared per PR | Each PR states the tool and the part it suggested in its "AI tools / references" section | T06: see [#12](https://github.com/tienthinh202/smartretail-p2-group02/pull/12) |
  

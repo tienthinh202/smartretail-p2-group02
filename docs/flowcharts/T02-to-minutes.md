@@ -48,13 +48,11 @@ FUNCTION toMinutes(text, REFERENCE minutes, REFERENCE error)
         RETURN false
     END IF
 
-      i ← 0
+    i ← 0
 
-    WHILE i ≤ 4
-        IF i = 2 THEN
-        ELSE
-            IF '0' ≤ text[i] AND text[i] ≤ '9' THEN
-            ELSE
+    WHILE i ≤ 4 DO
+        IF i != 2 THEN
+            IF text[i] < '0' OR text[i] > '9' THEN
                 error ← "Hour and minute must contain only digits"
                 RETURN false
             END IF

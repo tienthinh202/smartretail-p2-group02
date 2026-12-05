@@ -341,7 +341,7 @@ int findOrCreateSession(vector<Session>& sessions,
 
 // ===== T10 – comesBefore, sortInterest (Tram) =====
 bool comesBefore(const Interest& a, const Interest& b){
-    if (a.score != b.score){
+    if (a.score != b.score) {
         return a.score > b.score;
     }
     return a.productId < b.productId;
@@ -350,7 +350,7 @@ bool comesBefore(const Interest& a, const Interest& b){
 void sortInterest(vector<Interest>& v) {
     int n = (int)v.size();
     int i = 0;
-    while (i < n - 1){
+    while (i < n - 1) {
         int best = i;
         int j = i + 1;
         while (j < n) {

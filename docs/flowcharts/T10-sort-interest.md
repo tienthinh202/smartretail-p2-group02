@@ -12,7 +12,7 @@ Input: `vector<Interest>& v` chứa danh sách các sản phẩm khách hàng qu
 bool comesBefore(const Interest& a, const Interest& b)
 ```
 
-![Flowchart main](T10-comesBefore.drawio.png)
+![Flowchart comesBefore](T10-comesBefore.drawio.png)
 
 Pseudocode: 
 
@@ -31,7 +31,7 @@ END FUNCTION
 void sortInterest(vector<Interest>& v)
 ```
 
-![Flowchart main](T10-sortInterest.drawio.png)
+![Flowchart sortInterest](T10-sortInterest.drawio.png)
 
 Pseudocode:
 

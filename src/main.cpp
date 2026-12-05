@@ -410,6 +410,69 @@ void sortInterest(vector<Interest>& v) {
 // ===== T11 – printSessionTable, printTotals (Yen) =====
 
 // ===== T12 – joinList, printSessionDetail, explainInterest, printInterest, printReport (Tram) =====
+string joinList(const vector<string>& list) {
+    if (list.empty()) {
+        return "-";
+    }
+    string result = list[0];
+    int i = 1;
+    while (i < (int)list.size()) {
+        result = result + ", " + list[i];
+        i = i + 1;
+    }
+    return result;
+}
+
+void printSessionDetail(const vector<Session>& sessions) {
+    cout << "Session detail" << endl;
+    int i = 0;
+    while (i < (int)sessions.size()) {
+        cout << "Session " << sessions[i].id << endl;
+        cout << "  Viewed:   " << joinList(sessions[i].viewed) << endl;
+        cout << "  Picked:   " << joinList(sessions[i].picked) << endl;
+        cout << "  Returned: " << joinList(sessions[i].returned) << endl;
+        cout << "  Bought:   " << joinList(sessions[i].bought) << endl;
+        i = i + 1;
+    }
+}
+
+string explainInterest(const Interest& it) {
+    return to_string(it.views) + " view x1 + " + to_string(it.picks) + " pick x3 - " + to_string(it.returns) + " return x1 + " + to_string(it.purchases) + " purchase x5 = " + to_string(it.score);
+}
+
+void printInterest(const vector<Interest>& interests, const vector<Product>& products) {
+    cout << "Interest score" << endl;
+    if (interests.empty()) {
+        cout << "No interest data" << endl;
+        return;
+    }
+    int i = 0;
+    while (i < (int)interests.size()) {
+        int pos = findProduct(products, interests[i].productId);
+        string name = "-";
+        if (pos != -1) {
+            name = products[pos].name;
+        }
+        cout << interests[i].productId << " | " << name << " | " << interests[i].score << " | " << explainInterest(interests[i]) << endl;
+        i = i + 1;
+    }
+    int top = findProduct(products, interests[0].productId);
+    string topName = "-";
+    if (top != -1) {
+        topName = products[top].name;
+    }
+    cout << "Strongest interest: " << interests[0].productId << " - " << topName << " (score " << interests[0].score << ")" << endl;
+}
+
+void printReport(const vector<Session>& sessions, const Totals& t, double avg, int excluded, const vector<Interest>& interests, const vector<Product>& products) {
+    printSessionTable(sessions);
+    cout << endl;
+    printTotals(t, avg, excluded);
+    cout << endl;
+    printSessionDetail(sessions);
+    cout << endl;
+    printInterest(interests, products);
+}
 
 // ===== T13 – exportCsv (Trien) =====
 

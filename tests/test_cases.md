@@ -227,3 +227,65 @@ g++ -std=c++17 -Wall -Wextra -pedantic check_t09.cpp -o bin/check_t09.exe
 
 The tests verify product lookup, record creation, interest scoring,
 negative scores, ignored events and integration with loadEvents().
+
+## T11 — printSessionTable and printTotals
+
+### Test setup
+
+- Environment: macOS, g++ (Apple clang), C++17.
+- Test harness: `tests/test_t11.cpp`.
+- Implementation under test: `src/main.cpp`.
+- The harness redirects `cout` into a string and compares the complete printed text exactly, including every space and line break.
+- Tested commit: `f0c469d` (implementation, test harness and T07 merged from `main`).
+
+Run from the repository root:
+
+```bash
+mkdir -p bin
+g++ -std=c++17 -Wall -Wextra -pedantic tests/test_t11.cpp -o bin/test_t11 &&
+./bin/test_t11
+```
+
+### Output notation
+
+`printSessionTable` always prints the title `STORE JOURNEY REPORT  (N sessions)`, a line of 32 dashes and the header row. Its output is written as:
+
+`(N sessions); id, dwell, views/picks/returns/purchases; ...`
+
+`printTotals` output is written as:
+
+`(views/picks/returns/purchases); avg <average>, excluded <count>; viewToPick, pickToPurchase, conversion; buyers <buyers / sessions>`
+
+All cases run together using `bin/test_t11`. Case IDs below match the harness output.
+
+### Results
+
+| ID | Scenario | Input (command) | Expected | Actual | Pass/Fail |
+| --- | --- | --- | --- | --- | --- |
+| T11-01 | Empty session table | `bin/test_t11`, case 01: `sessions = []` | `(0 sessions); no rows` | `(0 sessions); no rows` | PASS |
+| T11-02 | Valid dwell and aligned counters | `bin/test_t11`, case 02: `id=ANON-8821, enter=600, exit=615, counts=(3,2,1,1)` | `(1 sessions); ANON-8821, 15 min, 3/2/1/1` | `(1 sessions); ANON-8821, 15 min, 3/2/1/1` | PASS |
+| T11-03 | Missing timestamps | `bin/test_t11`, case 03: `id=ANON-8822, enter=-1, exit=-1, all counters=0` | `(1 sessions); ANON-8822, n/a, 0/0/0/0` | `(1 sessions); ANON-8822, n/a, 0/0/0/0` | PASS |
+| T11-04 | Exit before enter | `bin/test_t11`, case 04: `id=ANON-8822, enter=615, exit=600, all counters=0` | `(1 sessions); ANON-8822, n/a, 0/0/0/0` | `(1 sessions); ANON-8822, n/a, 0/0/0/0` | PASS |
+| T11-05 | Preserve row order and display zero dwell | `bin/test_t11`, case 05: `ANON-8821: 15 minutes; ANON-8822: 0 minutes` | `(2 sessions); ANON-8821, 15 min, 3/2/1/1; ANON-8822, 0 min, 0/0/0/0` | `(2 sessions); ANON-8821, 15 min, 3/2/1/1; ANON-8822, 0 min, 0/0/0/0` | PASS |
+| T11-06 | Totals and rounding to two decimal places | `bin/test_t11`, case 06: `counts=(7,3,1,2), buyers=2, sessions=4, avg=11.75, excluded=0` | `(7/3/1/2); avg 11.75 min, excluded 0; 42.86%, 66.67%, 50.00%; buyers 2 / 4` | `(7/3/1/2); avg 11.75 min, excluded 0; 42.86%, 66.67%, 50.00%; buyers 2 / 4` | PASS |
+| T11-07 | Empty totals and unavailable average | `bin/test_t11`, case 07: `all totals=0, avg=-1.0, excluded=0` | `(0/0/0/0); avg n/a, excluded 0; 0.00%, 0.00%, 0.00%; buyers 0 / 0` | `(0/0/0/0); avg n/a, excluded 0; 0.00%, 0.00%, 0.00%; buyers 0 / 0` | PASS |
+| T11-08 | Display excluded session count | `bin/test_t11`, case 08: `all event counters=0, sessions=2, avg=-1.0, excluded=2` | `(0/0/0/0); avg n/a, excluded 2; 0.00%, 0.00%, 0.00%; buyers 0 / 2` | `(0/0/0/0); avg n/a, excluded 2; 0.00%, 0.00%, 0.00%; buyers 0 / 2` | PASS |
+| T11-09 | Zero average and rates above 100 percent | `bin/test_t11`, case 09: `counts=(2,3,2,4), buyers=1, sessions=1, avg=0.0, excluded=0` | `(2/3/2/4); avg 0.00 min, excluded 0; 150.00%, 133.33%, 100.00%; buyers 1 / 1` | `(2/3/2/4); avg 0.00 min, excluded 0; 150.00%, 133.33%, 100.00%; buyers 1 / 1` | PASS |
+| T11-10 | Four sessions from the brief sample | `bin/test_t11`, case 10: `ANON-8821..8824, dwell 15/11/13/8 min, counts as in brief section 6` | `(4 sessions); ANON-8821, 15 min, 3/2/1/1; ANON-8822, 11 min, 2/0/0/0; ANON-8823, 13 min, 1/1/0/1; ANON-8824, 8 min, 1/0/0/0` | `(4 sessions); ANON-8821, 15 min, 3/2/1/1; ANON-8822, 11 min, 2/0/0/0; ANON-8823, 13 min, 1/1/0/1; ANON-8824, 8 min, 1/0/0/0` | PASS |
+
+Actual values were confirmed by running all 10 tests on 2026-12-06 at commit `f0c469d`.
+
+```text
+Result: 10/10 tests passed
+```
+
+### Scope
+
+These are function-level tests calling `printSessionTable()` and `printTotals()` from `src/main.cpp`.
+
+The harness builds `Session` and `Totals` values directly. It verifies the title, column widths, `n/a` handling, the excluded count and two-decimal rounding, not the counts or rates themselves (tested in T07 and T08).
+
+Building `src/main.cpp` and `tests/test_t11.cpp` with `-std=c++17 -Wall -Wextra -pedantic` printed no compiler warnings.
+
+The Purchase column is 2 spaces wider than the brief's sample output; the brief allows different alignment. `printSessionTable()` and `printTotals()` are called by `printReport()` (T12), so the full report on `data/sample`, `data/full` and `data/edge` is checked after T12 is merged (T14, T18).
+

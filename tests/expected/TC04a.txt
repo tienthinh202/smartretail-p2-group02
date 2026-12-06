@@ -1,0 +1,7 @@
+Warning: products.csv line 43: expected 6 columns, found 4 -> skipped
+Warning: products.csv line 44: duplicate product_id P005 -> skipped
+Warning: customer_events.csv line 787: unknown event SCAN -> skipped
+Warning: customer_events.csv line 788: unknown product_id P999 -> skipped
+Warning: customer_events.csv line 789: Hour must be between 00 and 23 -> skipped
+Warning: customer_events.csv line 790: missing product_id for PICK -> skipped
+exit=0

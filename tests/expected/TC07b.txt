@@ -1,0 +1,3 @@
+P005 | Nike Revolution 7 | 26 | 6 view x1 + 4 pick x3 - 2 return x1 + 2 purchase x5 = 26
+P011 | Hoka Clifton 9 | 26 | 10 view x1 + 2 pick x3 - 0 return x1 + 2 purchase x5 = 26
+P036 | Puma Running Belt | 26 | 12 view x1 + 4 pick x3 - 3 return x1 + 1 purchase x5 = 26

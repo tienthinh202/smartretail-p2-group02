@@ -1,0 +1,5 @@
+ANON-9060    n/a          4     2       1         0
+ANON-9013    n/a          3     1       0         0
+ANON-9047    n/a          2     0       0         0
+ANON-9088    n/a          5     3       1         2
+Average dwell time      : 12.66 min  (excluded: 4)

@@ -135,7 +135,7 @@ Test cases TC01–TC07 and their results are in [`tests/test_cases.md`](tests/te
 | T11 | Print session table + totals | `printSessionTable()`, `printTotals()` | Yến | Trâm | yes | [#25](https://github.com/tienthinh202/smartretail-p2-group02/pull/25) |
 | T12 | Print session detail + interest + report | `joinList()`, `printSessionDetail()`, `explainInterest()`, `printInterest()`, `printReport()` | Trâm | Yến | yes | [#23](https://github.com/tienthinh202/smartretail-p2-group02/pull/23) |
 | T13 | Extension `--export` | `exportCsv()` | Triển | Kiên | yes | |
-| T14 | Test cases TC01–TC07 (Expected) | `tests/test_cases.md`, `tests/expected/`, `tests/run_tests.sh` | Yến | Trâm | not needed | |
+| T14 | Test cases TC01–TC07 (Expected) | `tests/test_cases.md`, `tests/expected/`, `tests/run_tests.sh` | Yến | Trâm | not needed | [#26](https://github.com/tienthinh202/smartretail-p2-group02/pull/26) |
 | T15 | Architecture document | `docs/architecture.md` | Trâm | Triển | not needed | [#15](https://github.com/tienthinh202/smartretail-p2-group02/pull/15) |
 | T16 | Slides | `docs/slides.pdf` | Kiên | Triển | not needed | |
 | T17 | README sections + AI declaration | `README.md`, `.gitignore` | Triển | Kiên | not needed | [#14](https://github.com/tienthinh202/smartretail-p2-group02/pull/14) |
@@ -152,7 +152,7 @@ The shared design in [`docs/flowcharts/00-thiet-ke-chung.md`](docs/flowcharts/00
 | Member | Tool | What it was used for | Parts affected |
 | --- | --- | --- | --- |
 | Triển | Claude (Anthropic) | Planning the task split; guidance on Git/GitHub workflow; suggesting the struct layout, `splitCsv`, `containsProduct`, `loadProducts` and `main` for T03; drawing the T03 flowcharts; reviewing teammates' PRs; drafting this README | T01, T03, T17, review comments. Code was typed, built and tested by Triển |
-| Yến | Declared per PR | Each PR states the tool and the part it suggested in its "AI tools / references" section | T02a, T02b, T08, T11: see [#3](https://github.com/tienthinh202/smartretail-p2-group02/pull/3), [#7](https://github.com/tienthinh202/smartretail-p2-group02/pull/7), [#13](https://github.com/tienthinh202/smartretail-p2-group02/pull/13), [#17](https://github.com/tienthinh202/smartretail-p2-group02/pull/17), [#19](https://github.com/tienthinh202/smartretail-p2-group02/pull/19), [#25](https://github.com/tienthinh202/smartretail-p2-group02/pull/25) |
+| Yến | Declared per PR | Each PR states the tool and the part it suggested in its "AI tools / references" section | T02a, T02b, T08, T11, T14: see [#3](https://github.com/tienthinh202/smartretail-p2-group02/pull/3), [#7](https://github.com/tienthinh202/smartretail-p2-group02/pull/7), [#13](https://github.com/tienthinh202/smartretail-p2-group02/pull/13), [#17](https://github.com/tienthinh202/smartretail-p2-group02/pull/17), [#19](https://github.com/tienthinh202/smartretail-p2-group02/pull/19), [#25](https://github.com/tienthinh202/smartretail-p2-group02/pull/25), [#26](https://github.com/tienthinh202/smartretail-p2-group02/pull/26) |
 | Trâm | Claude (Anthropic) | Suggesting code, pseudocode and flowcharts for T04 | T04. Code was read, built, tested and checked against the flowcharts by Trâm |
 | Kiên | Declared per PR | Each PR states the tool and the part it suggested in its "AI tools / references" section | T06: see [#12](https://github.com/tienthinh202/smartretail-p2-group02/pull/12) |
  

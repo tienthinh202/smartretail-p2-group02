@@ -1,0 +1,46 @@
+STORE JOURNEY REPORT  (4 sessions)
+--------------------------------
+Session      Dwell     View  Pick  Return  Purchase
+ANON-8821    15 min       3     2       1         1
+ANON-8822    11 min       2     0       0         0
+ANON-8823    13 min       1     1       0         1
+ANON-8824    8 min        1     0       0         0
+
+TOTALS
+Views: 7   Picks: 3   Returns: 1   Purchases: 2
+Average dwell time      : 11.75 min  (excluded: 0)
+View-to-Pick conversion : 42.86%
+Pick-to-Purchase        : 66.67%
+Store conversion rate   : 50.00%
+Buyers / sessions       : 2 / 4
+
+Session detail
+Session ANON-8821
+  Viewed:   P001, P003, P005
+  Picked:   P003, P005
+  Returned: P003
+  Bought:   P005
+Session ANON-8822
+  Viewed:   P002, P006
+  Picked:   -
+  Returned: -
+  Bought:   -
+Session ANON-8823
+  Viewed:   P001
+  Picked:   P001
+  Returned: -
+  Bought:   P001
+Session ANON-8824
+  Viewed:   P007
+  Picked:   -
+  Returned: -
+  Bought:   -
+
+Interest score
+P001 | Nike Pegasus 41 | 10 | 2 view x1 + 1 pick x3 - 0 return x1 + 1 purchase x5 = 10
+P005 | Nike Revolution 7 | 9 | 1 view x1 + 1 pick x3 - 0 return x1 + 1 purchase x5 = 9
+P003 | Nike Vomero 18 | 3 | 1 view x1 + 1 pick x3 - 1 return x1 + 0 purchase x5 = 3
+P002 | Adidas Ultraboost 5 | 1 | 1 view x1 + 0 pick x3 - 0 return x1 + 0 purchase x5 = 1
+P006 | Adidas Duramo SL | 1 | 1 view x1 + 0 pick x3 - 0 return x1 + 0 purchase x5 = 1
+P007 | Puma Velocity Nitro | 1 | 1 view x1 + 0 pick x3 - 0 return x1 + 0 purchase x5 = 1
+Strongest interest: P001 - Nike Pegasus 41 (score 10)

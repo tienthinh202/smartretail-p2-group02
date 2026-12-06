@@ -1,0 +1,17 @@
+STORE JOURNEY REPORT  (0 sessions)
+--------------------------------
+Session      Dwell     View  Pick  Return  Purchase
+
+TOTALS
+Views: 0   Picks: 0   Returns: 0   Purchases: 0
+Average dwell time      : n/a  (excluded: 0)
+View-to-Pick conversion : 0.00%
+Pick-to-Purchase        : 0.00%
+Store conversion rate   : 0.00%
+Buyers / sessions       : 0 / 0
+
+Session detail
+
+Interest score
+No interest data
+exit=0

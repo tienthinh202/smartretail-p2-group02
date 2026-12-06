@@ -1,5 +1,24 @@
 # Test cases
 
+## TC01–TC07 — Required tests (P2 brief, section 7)
+
+- Program under test: `bin/p2`, built with `g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p2`.
+- Run all cases from the repository root: `bash tests/run_tests.sh`. It rebuilds `bin/p2`, runs every command below and compares the output with `tests/expected/<ID>.txt`.
+- Expected values come from the brief (section 6 for `sample`, section 7 for the `full` cases) and were checked against the CSV files with a separate script that follows the rules of the brief, not with the C++ program. The files in `tests/expected/` store the program's report format after every number was checked.
+- Actual and Pass/Fail are filled in T18, after the last code PR is merged.
+
+| ID | Scenario | Input (command) | Expected | Actual | Pass/Fail |
+| --- | --- | --- | --- | --- | --- |
+| TC01 | Normal: `data/sample` | `bin/p2 data/sample` | 4 sessions; ANON-8821 15 min 3/2/1/1, ANON-8822 11 min 2/0/0/0, ANON-8823 13 min 1/1/0/1, ANON-8824 8 min 1/0/0/0; Views 7, Picks 3, Returns 1, Purchases 2; average 11.75 min; 42.86%, 66.67%, 50.00%; buyers 2 / 4; interest P001 10, P005 9, P003 3, P002 1, P006 1, P007 1; strongest P001 Nike Pegasus 41 | T18 | T18 |
+| TC02 | Interleaved sessions in `full` | `bin/p2 data/full 2>/dev/null \| grep -E 'sessions\)\|^ANON-(9048\|9074) '` | 120 sessions; ANON-9048 30 min 6/3/2/1 and ANON-9074 31 min 5/3/0/3, each in exactly one row | T18 | T18 |
+| TC03 | Missing ENTER or EXIT: ANON-9013, 9047, 9060, 9088 | `bin/p2 data/full 2>/dev/null \| grep -E '^ANON-(9013\|9047\|9060\|9088) \|^Average dwell'` | the four sessions show `n/a`; average 12.66 min over 116 sessions, `excluded: 4` | T18 | T18 |
+| TC04a | Bad lines in `full`: `SCAN`, `25:61`, `P999`, PICK without product | `bin/p2 data/full 2>&1 >/dev/null; echo exit=$?` | 6 warnings with line numbers on `cerr` (products.csv 43, 44; customer_events.csv 787, 788, 789, 790); program continues and exits normally (`exit=0`) | T18 | T18 |
+| TC04b | Bad data in `edge/dirty` | `bin/p2 data/edge/dirty; echo exit=$?` | 2 sessions X1 (EXIT before ENTER) and X2 (no ENTER/EXIT) both `n/a`; `excluded: 2`; no crash, `exit=0` | T18 | T18 |
+| TC05 | Empty data | `bin/p2 data/edge/empty; echo exit=$?` | `0 sessions`, all rates `0.00%`, average `n/a`, `No interest data`, no division by 0, `exit=0` | T18 | T18 |
+| TC06 | Session that enters and exits without viewing: ANON-9005, 9071 | `bin/p2 data/full 2>/dev/null \| grep -E 'sessions\)\|^ANON-(9005\|9071) '` | both counted in the 120 sessions: ANON-9005 2 min and ANON-9071 1 min, all counts 0 | T18 | T18 |
+| TC07a | Equal scores in `sample` | `bin/p2 data/sample 2>/dev/null \| grep -E '^P00(2\|6\|7) '` | P002, P006, P007 (all score 1) in this order | T18 | T18 |
+| TC07b | Equal scores in `full` (score 26) | `bin/p2 data/full 2>/dev/null \| grep -E '^P0(05\|11\|36) '` | P005, P011, P036 (all score 26) in this order | T18 | T18 |
+
 ## Function tests – T02b
 
 - Tested on: 2026-11-24

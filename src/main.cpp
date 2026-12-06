@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include <iomanip>
+#include <filesystem>
 
 using namespace std;
 
@@ -82,6 +83,7 @@ string explainInterest(const Interest& it);
 void printInterest(const vector<Interest>& interests, const vector<Product>& products);
 void printReport(const vector<Session>& sessions, const Totals& t, double avg, int excluded, const vector<Interest>& interests, const vector<Product>& products);
 bool exportCsv(const string& path, const vector<Session>& sessions);
+bool isInputFile(const string& folder, const string& exportPath);
 
 // ===== T02 – toMinutes (Yen) =====
 bool toMinutes(const string& text, int& minutes, string& error) {
@@ -589,7 +591,35 @@ void printReport(const vector<Session>& sessions, const Totals& t, double avg, i
     printInterest(interests, products);
 }
 
-// ===== T13 – exportCsv (Trien) =====
+// ===== T13 – exportCsv, isInputFile (Trien) =====
+bool isInputFile(const string& folder, const string& exportPath) {
+    string name = exportPath.substr(exportPath.find_last_of("/\\") + 1);
+    // Windows ignores trailing dots and spaces in a file name
+    while (name != "" && (name[name.length() - 1] == '.' || name[name.length() - 1] == ' ')) {
+        name = name.substr(0, name.length() - 1);
+    }
+    // Windows ignores letter case: compare in lower case
+    int i = 0;
+    while (i < (int)name.length()) {
+        if (name[i] >= 'A' && name[i] <= 'Z') {
+            name[i] = name[i] - 'A' + 'a';
+        }
+        i = i + 1;
+    }
+    if (name == "products.csv" || name == "customer_events.csv" || name == "identity_links.csv") {
+        return true;
+    }
+    // Same file reached by another name (short 8.3 name, link, ...)
+    error_code ec;
+    if (filesystem::equivalent(exportPath, folder + "/products.csv", ec)) {
+        return true;
+    }
+    if (filesystem::equivalent(exportPath, folder + "/customer_events.csv", ec)) {
+        return true;
+    }
+    return false;
+}
+
 bool exportCsv(const string& path, const vector<Session>& sessions) {
     ofstream fout(path);
     if (!fout) {
@@ -632,8 +662,7 @@ int main(int argc, char* argv[]) {
             return 1;
         }
         exportPath = argv[3];
-        string fileName = exportPath.substr(exportPath.find_last_of("/\\") + 1);
-        if (fileName == "products.csv" || fileName == "customer_events.csv" || fileName == "identity_links.csv") {
+        if (isInputFile(folder, exportPath)) {
             cerr << "Error: --export must not overwrite an input file: " << exportPath << endl;
             return 1;
         }

@@ -190,6 +190,37 @@ int main() {
         k = k + 1;
     }
 
+    // ----- second review of PR #28 (Kien): other spellings of an input file -----
+    // Work on a copy of data/sample in bin/, so the real data is never at risk.
+    const string dir = "bin/t13_in";
+    filesystem::remove_all(dir);
+    filesystem::create_directories(dir);
+    filesystem::copy_file("data/sample/products.csv", dir + "/products.csv");
+    filesystem::copy_file("data/sample/customer_events.csv", dir + "/customer_events.csv");
+    const string original = readFile(dir + "/products.csv");
+
+    vector<string> spellings = {dir + "/PRODUCTS.CSV", dir + "/Customer_Events.Csv", dir + "/products.csv.", dir + "/products.csv "};
+    k = 0;
+    while (k < (int)spellings.size()) {
+        code = runMain({"p2", dir, "--export", spellings[k]}, out, err);
+        check("T13-" + to_string(20 + k), "export path \"" + spellings[k] + "\"",
+              "exit=1\nError: --export must not overwrite an input file: " + spellings[k] + "\ninput unchanged",
+              "exit=" + to_string(code) + "\n" + err + (readFile(dir + "/products.csv") == original ? "input unchanged" : "INPUT CHANGED"));
+        k = k + 1;
+    }
+
+    // A second name (hard link) for the same products.csv: blocked by filesystem::equivalent.
+    filesystem::create_hard_link(dir + "/products.csv", dir + "/other.csv");
+    code = runMain({"p2", dir, "--export", dir + "/other.csv"}, out, err);
+    check("T13-24", "export path is another name (hard link) of products.csv",
+          "exit=1\nError: --export must not overwrite an input file: " + dir + "/other.csv\ninput unchanged",
+          "exit=" + to_string(code) + "\n" + err + (readFile(dir + "/products.csv") == original ? "input unchanged" : "INPUT CHANGED"));
+
+    code = runMain({"p2", dir, "--export", dir + "/report.csv"}, out, err);
+    check("T13-25", "normal file in the same folder is still allowed", "exit=0\n" + sampleCsv,
+          "exit=" + to_string(code) + "\n" + readFile(dir + "/report.csv"));
+    filesystem::remove_all(dir);
+
     std::remove(file.c_str());
     cout << "Result: " << passed << "/" << total << " tests passed" << '\n';
     if (passed != total) {

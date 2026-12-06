@@ -1,4 +1,4 @@
-# T13 – exportCsv (phần mở rộng `--export`)
+# T13 – exportCsv + isInputFile (phần mở rộng `--export`)
 
 Người làm: Triển. Reviewer: Kiên.
 
@@ -21,11 +21,13 @@ Xử lý tham số trong `main`:
 - Không có thư mục dữ liệu: in cách dùng ra `cerr`, trả `1` (như trước T13).
 - Có thêm tham số mà không đúng dạng `--export <file.csv>` (thiếu tên tệp, sai tên tùy chọn, thừa tham số): in cách dùng, trả `1`. Việc kiểm tra này làm trước khi đọc dữ liệu.
 - Tên tệp sau `--export` là chuỗi rỗng (`--export ""`): in cách dùng, trả `1`.
-- Tệp xuất có tên `products.csv`, `customer_events.csv` hoặc `identity_links.csv` (ở bất kỳ thư mục nào, đường dẫn dùng `/` hay `\`): in `Error: --export must not overwrite an input file: <path>` ra `cerr`, trả `1`, không đọc dữ liệu và không ghi gì. Như vậy không thể ghi đè dữ liệu đầu vào. `main` lấy phần tên tệp bằng `find_last_of("/\\")` rồi so sánh, nên `data/sample/products.csv`, `data\sample\products.csv` hay `./products.csv` đều bị chặn.
+- Tệp xuất trùng với tệp đầu vào: `main` gọi `isInputFile(folder, exportPath)`. Nếu hàm trả `true` thì in `Error: --export must not overwrite an input file: <path>` ra `cerr`, trả `1`, không đọc dữ liệu và không ghi gì. `isInputFile` chặn theo 2 cách:
+  1. **Theo tên tệp**, ở bất kỳ thư mục nào: lấy phần sau dấu `/` hoặc `\` cuối cùng, bỏ dấu `.` và dấu cách ở cuối tên, đổi chữ hoa thành chữ thường, rồi so với `products.csv`, `customer_events.csv`, `identity_links.csv`. Lý do: Windows không phân biệt chữ hoa/thường và tự bỏ dấu `.`/dấu cách ở cuối tên, nên `PRODUCTS.CSV`, `Products.Csv`, `products.csv.` đều là cùng một tệp `products.csv`.
+  2. **Theo tệp thật**: `filesystem::equivalent` kiểm tra đường dẫn xuất có trỏ tới đúng tệp `products.csv` hoặc `customer_events.csv` của thư mục dữ liệu không, kể cả khi viết bằng tên khác (tên ngắn 8.3 kiểu `PRODUC~1.CSV`, hard link, symlink). Khi tệp xuất chưa tồn tại, hàm này trả `false` và không báo lỗi (dùng `error_code`).
 - Không mở được tệp để ghi (ví dụ thư mục không tồn tại): `exportCsv` in `Error: cannot write <path>` ra `cerr` và trả `false`, khi đó `main` trả `1`. Báo cáo trên `cout` đã in xong trước đó.
 - Ghi tệp bị lỗi giữa chừng (ví dụ ổ đĩa đầy): sau vòng lặp, `exportCsv` gọi `fout.close()` rồi kiểm tra `fout.fail()`. Nếu có lỗi thì in `Error: failed while writing <path>` và trả `false`, `main` trả `1`.
 
-Hai trường hợp chuỗi rỗng và trùng tên tệp đầu vào, cùng phần kiểm tra `fout` sau khi ghi, được thêm theo review của Kiên ở PR #28.
+Các trường hợp chuỗi rỗng, trùng tệp đầu vào (kể cả viết hoa, dấu `.` ở cuối, tên khác của cùng tệp) và phần kiểm tra `fout` sau khi ghi được thêm theo 2 lần review của Kiên ở PR #28.
 - Không có `--export`: chương trình chạy y như trước, không tạo tệp nào. Báo cáo trên `cout` giống hệt dù có hay không có `--export`.
 
 Tệp CSV chỉ chứa mã phiên ẩn danh và các số đếm, không dùng `identity_links.csv`.
@@ -67,6 +69,43 @@ FUNCTION exportCsv(path, sessions)
 END FUNCTION
 ```
 
+## isInputFile
+
+```cpp
+bool isInputFile(const string& folder, const string& exportPath)
+```
+
+![Flowchart isInputFile](T13-isInputFile.drawio.png)
+
+Pseudocode:
+
+```text
+FUNCTION isInputFile(folder, exportPath)
+    name = exportPath.substr(exportPath.find_last_of("/\\") + 1)
+    WHILE name != "" && (name[name.length() - 1] == '.' || name[name.length() - 1] == ' ') DO
+        name = name.substr(0, name.length() - 1)
+    END WHILE
+    i = 0
+    WHILE i < (int)name.length() DO
+        IF name[i] >= 'A' && name[i] <= 'Z' THEN
+            name[i] = name[i] - 'A' + 'a'
+        END IF
+        i = i + 1
+    END WHILE
+    IF name == "products.csv" || name == "customer_events.csv" || name == "identity_links.csv" THEN
+        RETURN true
+    END IF
+    error_code ec
+    IF filesystem::equivalent(exportPath, folder + "/products.csv", ec) THEN
+        RETURN true
+    END IF
+    IF filesystem::equivalent(exportPath, folder + "/customer_events.csv", ec) THEN
+        RETURN true
+    END IF
+    RETURN false
+END FUNCTION
+```
+
 ## main (sau T13)
 
 ```cpp
@@ -91,8 +130,7 @@ FUNCTION main(argc, argv)
             RETURN 1
         END IF
         exportPath = argv[3]
-        fileName = exportPath.substr(exportPath.find_last_of("/\\") + 1)
-        IF fileName == "products.csv" || fileName == "customer_events.csv" || fileName == "identity_links.csv" THEN
+        IF isInputFile(folder, exportPath) THEN
             IO cerr << "Error: --export must not overwrite an input file: " << exportPath
             RETURN 1
         END IF

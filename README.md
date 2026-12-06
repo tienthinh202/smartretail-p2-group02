@@ -47,7 +47,7 @@ The report is printed to `cout`:
 - the interest score table and the product with the strongest interest, with its name.
 Warnings and errors go to `cerr`. A bad line is skipped with a warning that includes the file name and line number. A missing file or a missing argument prints an error, and the program exits with code `1`.
  
-Extension: `--export <file.csv>` writes the session table to CSV with header `session_id,dwell_min,view,pick,return,purchase`. An `n/a` session leaves `dwell_min` empty. The export file must not be named `products.csv`, `customer_events.csv` or `identity_links.csv`, so input data is never overwritten.
+Extension: `--export <file.csv>` writes the session table to CSV with header `session_id,dwell_min,view,pick,return,purchase`. An `n/a` session leaves `dwell_min` empty. The export file must not be an input file: names `products.csv`, `customer_events.csv` and `identity_links.csv` are refused in any letter case (and with a trailing dot or space), and so is any other name for the data folder's own input files, so input data is never overwritten.
  
 ## 3. Build and run
  

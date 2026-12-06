@@ -42,7 +42,7 @@ struct Totals {
 | T10 | Trâm | `bool comesBefore(const Interest& a, const Interest& b)` · `void sortInterest(vector<Interest>& v)` |
 | T11 | Yến | `void printSessionTable(const vector<Session>& sessions)` · `void printTotals(const Totals& t, double avg, int excluded)` |
 | T12 | Trâm | `string joinList(const vector<string>& list)` · `void printSessionDetail(const vector<Session>& sessions)` · `string explainInterest(const Interest& it)` · `void printInterest(const vector<Interest>& interests, const vector<Product>& products)` · `void printReport(...)` |
-| T13 | Triển | `bool exportCsv(const string& path, const vector<Session>& sessions)` |
+| T13 | Triển | `bool exportCsv(const string& path, const vector<Session>& sessions)` · `bool isInputFile(const string& folder, const string& exportPath)` |
 
 Vì toàn bộ chương trình nằm trong một tệp, nên đặt khai báo prototype của mọi hàm ngay sau các struct (T03 thêm sẵn). Như vậy ai cũng gọi được hàm của người khác dù hàm đó viết ở dưới.
 
@@ -80,6 +80,7 @@ main
 │   └── printInterest
 │       ├── explainInterest
 │       └── findProduct
+├── isInputFile                   (chỉ khi có --export, trước khi đọc dữ liệu)
 └── exportCsv                     (chỉ khi có --export)
     └── dwellTime
 ```

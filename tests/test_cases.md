@@ -315,7 +315,7 @@ The Purchase column is 2 spaces wider than the brief's sample output; the brief 
 - Environment: Windows, g++ (MSYS2 UCRT64)
 - Related PR: T13 (`feature/t13-export`)
 - Test harness: `tests/test_t13.cpp`
-- Result: 19/19 tests passed (T13-16 to T13-19 added after Kiên's review on PR #28).
+- Result: 25/25 tests passed (T13-16 to T13-25 added after Kiên's two reviews on PR #28).
 - Compilation: no errors or warnings with `-std=c++17 -Wall -Wextra -pedantic`.
 
 ### How to run
@@ -354,9 +354,16 @@ The `Error: cannot write no_such_folder/out.csv` line printed during T13-06 is e
 | T13-18 | `--export bin\customer_events.csv` (backslash) | exit 1, same error; no report, no file written | same | PASS |
 | T13-19 | `--export bin/identity_links.csv` | exit 1, same error; no report, no file written | same | PASS |
 
-T13-17 to T13-19 only use paths under `bin/`, so the real files in `data/` are never at risk even if the check failed.
+| T13-20 | `--export bin/t13_in/PRODUCTS.CSV` (copy of `data/sample` in `bin/t13_in`) | exit 1, input-file error; `products.csv` unchanged | same | PASS |
+| T13-21 | `--export bin/t13_in/Customer_Events.Csv` | exit 1, input-file error; `products.csv` unchanged | same | PASS |
+| T13-22 | `--export "bin/t13_in/products.csv."` (trailing dot) | exit 1, input-file error; `products.csv` unchanged | same | PASS |
+| T13-23 | `--export "bin/t13_in/products.csv "` (trailing space) | exit 1, input-file error; `products.csv` unchanged | same | PASS |
+| T13-24 | `--export bin/t13_in/other.csv`, a hard link to `bin/t13_in/products.csv` | exit 1 (caught by `filesystem::equivalent`); `products.csv` unchanged | same | PASS |
+| T13-25 | `--export bin/t13_in/report.csv` (normal name in the data folder) | exit 0, header + 4 rows | same | PASS |
+
+T13-17 to T13-25 only use paths under `bin/` (T13-20 to T13-25 work on a copy of `data/sample` in `bin/t13_in`, deleted at the end), so the real files in `data/` are never at risk even if the check failed.
 The `fout.fail()` check after writing (Kiên's review, point 4) cannot be triggered from a portable test; it was checked manually on Linux with `--export /dev/full`, which prints `Error: failed while writing /dev/full` and exits with 1.
 
 ```text
-Result: 19/19 tests passed
+Result: 25/25 tests passed
 ```

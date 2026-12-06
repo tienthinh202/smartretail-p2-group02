@@ -579,5 +579,10 @@ int main(int argc, char* argv[]) {
     Totals totals;
     computeTotals(sessions, totals);
 
+    int excluded = 0;
+    double avg = averageDwell(sessions, excluded);
+    sortInterest(interests);
+    printReport(sessions, totals, avg, excluded, interests, products);
+
     return 0;
 }

@@ -49,10 +49,10 @@ FUNCTION printSessionDetail(sessions)
     i = 0
     WHILE i < (int)sessions.size() DO
         IO cout << "Session " << sessions[i].id
-        CALL IO cout << "Viewed: " << joinList(sessions[i].viewed)
-        CALL IO cout << "Picked: " << joinList(sessions[i].picked)
-        CALL IO cout << "Returned: " << joinList(sessions[i].returned)
-        CALL IO cout << "Bought: " << joinList(sessions[i].bought)
+        IO cout << "Viewed: " << joinList(sessions[i].viewed)
+        IO cout << "Picked: " << joinList(sessions[i].picked)
+        IO cout << "Returned: " << joinList(sessions[i].returned)
+        IO cout << "Bought: " << joinList(sessions[i].bought)
         i = i + 1
     END WHILE
 END FUNCTION
@@ -103,7 +103,7 @@ FUNCTION printInterest(interests, products)
         IF pos != -1 THEN
             name = products[pos].name
         END IF
-        CALL IO cout << interests[i].productId << " | " << name << " | "
+        IO cout << interests[i].productId << " | " << name << " | "
             << interests[i].score << " | " << explainInterest(interests[i])
         i = i + 1
     END WHILE

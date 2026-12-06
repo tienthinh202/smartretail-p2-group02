@@ -208,7 +208,7 @@ Result: 22/22 tests passed
 - Test harness: `tests/test_t11.cpp`.
 - Implementation under test: `src/main.cpp`.
 - The harness redirects `cout` into a string and compares the complete printed text exactly, including every space and line break.
-- Tested commit: `COMMIT_HASH` (implementation, test harness and T07 merged from `main`).
+- Tested commit: `f0c469d` (implementation, test harness and T07 merged from `main`).
 
 Run from the repository root:
 
@@ -245,7 +245,7 @@ All cases run together using `bin/test_t11`. Case IDs below match the harness ou
 | T11-09 | Zero average and rates above 100 percent | `bin/test_t11`, case 09: `counts=(2,3,2,4), buyers=1, sessions=1, avg=0.0, excluded=0` | `(2/3/2/4); avg 0.00 min, excluded 0; 150.00%, 133.33%, 100.00%; buyers 1 / 1` | `(2/3/2/4); avg 0.00 min, excluded 0; 150.00%, 133.33%, 100.00%; buyers 1 / 1` | PASS |
 | T11-10 | Four sessions from the brief sample | `bin/test_t11`, case 10: `ANON-8821..8824, dwell 15/11/13/8 min, counts as in brief section 6` | `(4 sessions); ANON-8821, 15 min, 3/2/1/1; ANON-8822, 11 min, 2/0/0/0; ANON-8823, 13 min, 1/1/0/1; ANON-8824, 8 min, 1/0/0/0` | `(4 sessions); ANON-8821, 15 min, 3/2/1/1; ANON-8822, 11 min, 2/0/0/0; ANON-8823, 13 min, 1/1/0/1; ANON-8824, 8 min, 1/0/0/0` | PASS |
 
-Actual values were confirmed by running all 10 tests on 2026-12-06 at commit `COMMIT_HASH`.
+Actual values were confirmed by running all 10 tests on 2026-12-06 at commit `f0c469d`.
 
 ```text
 Result: 10/10 tests passed

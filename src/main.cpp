@@ -334,7 +334,38 @@ int findOrCreateSession(vector<Session>& sessions,
         }
     }
 // ===== T07 – dwellTime, averageDwell (Kien) =====
+int dwellTime(const Session& s) {
+    if (s.enter == -1 || s.exit == -1) {
+        return -1;                          // ENTER or EXIT was never seen
+    }
+    if (s.exit < s.enter) {
+        return -1;                          // EXIT before ENTER
+    }
+    return s.exit - s.enter;
+}
 
+double averageDwell(const vector<Session>& sessions, int& excluded) {
+    int sum = 0;
+    int count = 0;
+    excluded = 0;
+    int i = 0;
+
+    while (i < (int)sessions.size()) {
+        int d = dwellTime(sessions[i]);
+        if (d == -1) {
+            excluded = excluded + 1;        // not counted in the average
+        } else {
+            sum = sum + d;
+            count = count + 1;
+        }
+        i = i + 1;
+    }
+
+    if (count == 0) {
+        return -1.0;                        // no valid session
+    }
+    return (double)sum / count;
+}
 // ===== T08 – percent, computeTotals (Yen) =====
 double percent(int a, int b) {
     if (b == 0) {

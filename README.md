@@ -172,7 +172,7 @@ AI use is declared in each Pull Request ("AI tools / references") and summarised
 | T04 | Trâm | Claude | Suggested the code, pseudocode and flowcharts of `sortProducts`, `binarySearch` and `findProduct`; built, tested and checked against the flowcharts by Trâm |
 | T05 | Triển | Claude | Suggested `isValidEvent`, `checkEventLine`, `loadEvents` and the 22 unit tests; drew the T05 flowcharts; applied Yến's review fixes |
 | T06 | Kiên | ChatGPT, Claude | ChatGPT: PR preparation and reviewing the implementation; for the flowchart fix (#21), checking flowchart consistency and resizing the PNG. Claude: guidance in building the code and the flowcharts |
-| T07 | Kiên | Claude, ChatGPT | Claude: guidance in building the code. ChatGPT: checking for errors and helping test the code |
+| T07 | Kiên | Claude, ChatGPT | Claude: guidance in building the code. ChatGPT: identifying errors and suggesting how to fix them, helping test the code and drafting the PR |
 | T08 | Yến | ChatGPT, Claude | ChatGPT: explanations, pseudocode and flowchart guidance, test planning and verification commands. Claude: checking and testing the code |
 | T09 | Kiên | Claude, ChatGPT | Claude: building the code (including the `loadEvents` integration from a kit Triển prepared with Claude) and organising the flowcharts. ChatGPT: checking for errors |
 | T10 | Trâm | Claude | Suggested the code, pseudocode and flowcharts of `comesBefore` and `sortInterest`; built, tested and checked against the flowcharts by Trâm |
@@ -183,8 +183,6 @@ AI use is declared in each Pull Request ("AI tools / references") and summarised
 | T15 | Trâm | Claude | Drafted `docs/architecture.md`; corrected and updated by Trâm after review |
 | T17 | Triển | Claude | Suggested the README sections and this declaration |
 | T18 | Yến | Claude | Wording of the Actual column, the run summary table and the helper script that runs all test suites |
-| Reviews | Triển | Claude | Helped check teammates' PRs (building, running tests, comparing flowcharts with code) and draft review comments |
-
 References: P2 brief and submission guide (lecturer), course slides for sessions 1–7, [cppreference.com](https://en.cppreference.com/) (`ifstream`, `ofstream`, `getline`, `string::substr`, `string::find_last_of`, `fixed`, `setprecision`, `std::filesystem::equivalent`), [draw.io](https://app.diagrams.net/) for flowcharts.
 
 ## Project Status

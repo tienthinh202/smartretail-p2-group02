@@ -454,6 +454,7 @@ void printTotals(const Totals& t, double avg, int excluded) {
     cout << "Store conversion rate   : " << t.conversion << "%" << endl;
     cout << "Buyers / sessions       : " << t.buyers << " / " << t.sessions << endl;
 }
+
 // ===== T12 – joinList, printSessionDetail, explainInterest, printInterest, printReport (Tram) =====
 
 // ===== T13 – exportCsv (Trien) =====
@@ -483,12 +484,6 @@ int main(int argc, char* argv[]) {
 
     Totals totals;
     computeTotals(sessions, totals);
-
-    int excluded = 0;
-    double avg = averageDwell(sessions, excluded);
-    printSessionTable(sessions);
-    printTotals(totals, avg, excluded);
-
 
     return 0;
 }

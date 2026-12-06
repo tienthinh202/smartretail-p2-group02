@@ -174,6 +174,22 @@ int main() {
     check("T13-15", "cannot write the file: error on cerr, exit 1",
           "exit=1\nError: cannot write no_such_folder/out.csv\n", "exit=" + to_string(code) + "\n" + err);
 
+    // ----- review of PR #28 (Kien) -----
+    code = runMain({"p2", "data/sample", "--export", ""}, out, err);
+    check("T13-16", "--export with an empty file name", "exit=1\n" + USAGE, "exit=" + to_string(code) + "\n" + err);
+
+    // Only paths under bin/ are used, so a failing check can never overwrite the real data files.
+    vector<string> inputNames = {"bin/products.csv", "bin\\customer_events.csv", "bin/identity_links.csv"};
+    int k = 0;
+    while (k < (int)inputNames.size()) {
+        std::remove(inputNames[k].c_str());
+        code = runMain({"p2", "data/sample", "--export", inputNames[k]}, out, err);
+        check("T13-" + to_string(17 + k), "export path named like an input file: " + inputNames[k],
+              "exit=1\nError: --export must not overwrite an input file: " + inputNames[k] + "\n<no file>\nno report",
+              "exit=" + to_string(code) + "\n" + err + readFile(inputNames[k]) + "\n" + (out == "" ? "no report" : "report printed"));
+        k = k + 1;
+    }
+
     std::remove(file.c_str());
     cout << "Result: " << passed << "/" << total << " tests passed" << '\n';
     if (passed != total) {

@@ -20,7 +20,12 @@ Xử lý tham số trong `main`:
 
 - Không có thư mục dữ liệu: in cách dùng ra `cerr`, trả `1` (như trước T13).
 - Có thêm tham số mà không đúng dạng `--export <file.csv>` (thiếu tên tệp, sai tên tùy chọn, thừa tham số): in cách dùng, trả `1`. Việc kiểm tra này làm trước khi đọc dữ liệu.
+- Tên tệp sau `--export` là chuỗi rỗng (`--export ""`): in cách dùng, trả `1`.
+- Tệp xuất có tên `products.csv`, `customer_events.csv` hoặc `identity_links.csv` (ở bất kỳ thư mục nào, đường dẫn dùng `/` hay `\`): in `Error: --export must not overwrite an input file: <path>` ra `cerr`, trả `1`, không đọc dữ liệu và không ghi gì. Như vậy không thể ghi đè dữ liệu đầu vào. `main` lấy phần tên tệp bằng `find_last_of("/\\")` rồi so sánh, nên `data/sample/products.csv`, `data\sample\products.csv` hay `./products.csv` đều bị chặn.
 - Không mở được tệp để ghi (ví dụ thư mục không tồn tại): `exportCsv` in `Error: cannot write <path>` ra `cerr` và trả `false`, khi đó `main` trả `1`. Báo cáo trên `cout` đã in xong trước đó.
+- Ghi tệp bị lỗi giữa chừng (ví dụ ổ đĩa đầy): sau vòng lặp, `exportCsv` gọi `fout.close()` rồi kiểm tra `fout.fail()`. Nếu có lỗi thì in `Error: failed while writing <path>` và trả `false`, `main` trả `1`.
+
+Hai trường hợp chuỗi rỗng và trùng tên tệp đầu vào, cùng phần kiểm tra `fout` sau khi ghi, được thêm theo review của Kiên ở PR #28.
 - Không có `--export`: chương trình chạy y như trước, không tạo tệp nào. Báo cáo trên `cout` giống hệt dù có hay không có `--export`.
 
 Tệp CSV chỉ chứa mã phiên ẩn danh và các số đếm, không dùng `identity_links.csv`.
@@ -53,6 +58,11 @@ FUNCTION exportCsv(path, sessions)
         IO fout << "," << views << "," << picks << "," << returns << "," << purchases
         i = i + 1
     END WHILE
+    fout.close()
+    IF fout.fail() THEN
+        IO cerr << "Error: failed while writing " << path
+        RETURN false
+    END IF
     RETURN true
 END FUNCTION
 ```
@@ -76,11 +86,16 @@ FUNCTION main(argc, argv)
     folder = argv[1]
     exportPath = ""
     IF argc > 2 THEN
-        IF argc != 4 || argv[2] != "--export" THEN
+        IF argc != 4 || argv[2] != "--export" || argv[3] == "" THEN
             IO cerr << "Usage: p2 <data_folder> [--export <file.csv>]"
             RETURN 1
         END IF
         exportPath = argv[3]
+        fileName = exportPath.substr(exportPath.find_last_of("/\\") + 1)
+        IF fileName == "products.csv" || fileName == "customer_events.csv" || fileName == "identity_links.csv" THEN
+            IO cerr << "Error: --export must not overwrite an input file: " << exportPath
+            RETURN 1
+        END IF
     END IF
     CALL ok = loadProducts(folder + "/products.csv", products)
     IF !ok THEN

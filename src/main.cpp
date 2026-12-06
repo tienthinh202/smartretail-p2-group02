@@ -609,6 +609,11 @@ bool exportCsv(const string& path, const vector<Session>& sessions) {
              << "," << sessions[i].returns << "," << sessions[i].purchases << endl;
         i = i + 1;
     }
+    fout.close();
+    if (fout.fail()) {
+        cerr << "Error: failed while writing " << path << endl;
+        return false;
+    }
     return true;
 }
 
@@ -622,11 +627,16 @@ int main(int argc, char* argv[]) {
     string folder = argv[1];
     string exportPath = "";
     if (argc > 2) {
-        if (argc != 4 || string(argv[2]) != "--export") {
+        if (argc != 4 || string(argv[2]) != "--export" || string(argv[3]) == "") {
             cerr << "Usage: p2 <data_folder> [--export <file.csv>]" << endl;
             return 1;
         }
         exportPath = argv[3];
+        string fileName = exportPath.substr(exportPath.find_last_of("/\\") + 1);
+        if (fileName == "products.csv" || fileName == "customer_events.csv" || fileName == "identity_links.csv") {
+            cerr << "Error: --export must not overwrite an input file: " << exportPath << endl;
+            return 1;
+        }
     }
 
     vector<Product> products;

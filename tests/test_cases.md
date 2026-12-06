@@ -315,7 +315,7 @@ The Purchase column is 2 spaces wider than the brief's sample output; the brief 
 - Environment: Windows, g++ (MSYS2 UCRT64)
 - Related PR: T13 (`feature/t13-export`)
 - Test harness: `tests/test_t13.cpp`
-- Result: 15/15 tests passed.
+- Result: 19/19 tests passed (T13-16 to T13-19 added after Kiên's review on PR #28).
 - Compilation: no errors or warnings with `-std=c++17 -Wall -Wextra -pedantic`.
 
 ### How to run
@@ -349,7 +349,14 @@ The `Error: cannot write no_such_folder/out.csv` line printed during T13-06 is e
 | T13-13 | `--export` without a file name | exit 1, usage on `cerr` | same | PASS |
 | T13-14 | Unknown option `--csv` | exit 1, usage on `cerr` | same | PASS |
 | T13-15 | `--export no_such_folder/out.csv` | exit 1, `Error: cannot write no_such_folder/out.csv` | same | PASS |
+| T13-16 | `--export ""` (empty file name) | exit 1, usage on `cerr` | same | PASS |
+| T13-17 | `--export bin/products.csv` | exit 1, `Error: --export must not overwrite an input file: bin/products.csv`; no report, no file written | same | PASS |
+| T13-18 | `--export bin\customer_events.csv` (backslash) | exit 1, same error; no report, no file written | same | PASS |
+| T13-19 | `--export bin/identity_links.csv` | exit 1, same error; no report, no file written | same | PASS |
+
+T13-17 to T13-19 only use paths under `bin/`, so the real files in `data/` are never at risk even if the check failed.
+The `fout.fail()` check after writing (Kiên's review, point 4) cannot be triggered from a portable test; it was checked manually on Linux with `--export /dev/full`, which prints `Error: failed while writing /dev/full` and exits with 1.
 
 ```text
-Result: 15/15 tests passed
+Result: 19/19 tests passed
 ```

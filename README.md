@@ -170,10 +170,10 @@ AI use is declared in each Pull Request ("AI tools / references") and summarised
 | T03 | Triển | Claude | Suggested the structs, `splitCsv`, `containsProduct`, `loadProducts` and `main`; drew the T03 flowcharts |
 | T04 | Trâm | Claude | Suggested the code, pseudocode and flowcharts of `sortProducts`, `binarySearch`, `findProduct`; Trâm built, tested and checked the flowcharts against the code |
 | T05 | Triển | Claude | Suggested `isValidEvent`, `checkEventLine`, `loadEvents` and the 22 unit tests; drew the T05 flowcharts; applied Yến's review fixes |
-| T06 | Kiên | ChatGPT, Claude | ChatGPT: PR preparation and reviewing the task implementation. Claude: guidance in building the code and the flowcharts |
+| T06 | Kiên | ChatGPT, Claude See [#12](https://github.com/tienthinh202/smartretail-p2-group02/pull/12) | ChatGPT: PR preparation and reviewing the task implementation. Claude: guidance in building the code and the flowcharts |
 | T07 | Kiên | See [#22](https://github.com/tienthinh202/smartretail-p2-group02/pull/22) | Declared in the PR |
 | T08 | Yến | See [#17](https://github.com/tienthinh202/smartretail-p2-group02/pull/17) | Declared in the PR |
-| T09 | Kiên | Claude | The code of `findOrCreateInterest`, `addInterest`, the `addInterest` call in `loadEvents` and the updated T05 flowchart came from a kit Triển prepared with Claude; Kiên added the flowcharts, tests and PR (see [#24](https://github.com/tienthinh202/smartretail-p2-group02/pull/24)) |
+| T09 | Kiên | Claude See [#24](https://github.com/tienthinh202/smartretail-p2-group02/pull/24) | The code of `findOrCreateInterest`, `addInterest`, the `addInterest` call in `loadEvents` and the updated T05 flowchart came from a kit Triển prepared with Claude; Kiên added the flowcharts, tests and PR |
 | T10 | Trâm | See [#20](https://github.com/tienthinh202/smartretail-p2-group02/pull/20) | Declared in the PR |
 | T11 | Yến | See [#25](https://github.com/tienthinh202/smartretail-p2-group02/pull/25) | Declared in the PR |
 | T12 | Trâm | See [#23](https://github.com/tienthinh202/smartretail-p2-group02/pull/23) | Declared in the PR |

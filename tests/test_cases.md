@@ -24,10 +24,10 @@
 | Suite | Command | Result |
 | --- | --- | --- |
 | T02b | `g++ -std=c++17 -Wall -Wextra -pedantic tests/test_t02b.cpp -o bin/test_t02b && ./bin/test_t02b` | 17/17 passed |
-| T05 | `... tests/test_t05.cpp -o bin/test_t05 && ./bin/test_t05` | 22/22 passed |
-| T08 | `... tests/test_t08.cpp -o bin/test_t08 && ./bin/test_t08` | 15/15 passed |
-| T09 | `... check_t09.cpp -o bin/check_t09 && ./bin/check_t09` | 5 PASS |
-| T11 | `... tests/test_t11.cpp -o bin/test_t11 && ./bin/test_t11` | 10/10 passed |
+| T05 | `g++ -std=c++17 -Wall -Wextra -pedantic tests/test_t05.cpp -o bin/test_t05 && ./bin/test_t05` | 22/22 passed |
+| T08 | `g++ -std=c++17 -Wall -Wextra -pedantic tests/test_t08.cpp -o bin/test_t08 && ./bin/test_t08` | 15/15 passed |
+| T09 | `g++ -std=c++17 -Wall -Wextra -pedantic check_t09.cpp -o bin/check_t09 && ./bin/check_t09` | 5 PASS |
+| T11 | `g++ -std=c++17 -Wall -Wextra -pedantic tests/test_t11.cpp -o bin/test_t11 && ./bin/test_t11` | 10/10 passed |
 | TC01–TC07 | `bash tests/run_tests.sh` | pass=9 fail=0 |
 
 All builds printed no compiler warnings (`-Wall -Wextra -pedantic`).

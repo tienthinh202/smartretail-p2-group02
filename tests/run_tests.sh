@@ -11,7 +11,7 @@ fail=0
 check() {
   id=$1
   shift
-  if diff -q <("$@" 2>&1) "tests/expected/$id.txt" > /dev/null; then
+  if diff -q <("$@" 2>&1 | tr -d "\r") "tests/expected/$id.txt" > /dev/null; then
     pass=$((pass + 1))
   else
     echo "FAIL $id"

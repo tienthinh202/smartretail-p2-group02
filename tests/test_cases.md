@@ -2,22 +2,36 @@
 
 ## TC01–TC07 — Required tests (P2 brief, section 7)
 
-- Program under test: `bin/p2`, built with `g++ -std=c++17 -Wall -Wextra src/main.cpp -o bin/p2`.
+- Program under test: `bin/p2`, built with `g++ -std=c++17 -Wall -Wextra -pedantic src/main.cpp -o bin/p2`.
 - Run all cases from the repository root: `bash tests/run_tests.sh`. It rebuilds `bin/p2`, runs every command below and compares the output with `tests/expected/<ID>.txt`.
 - Expected values come from the brief (section 6 for `sample`, section 7 for the `full` cases) and were checked against the CSV files with a separate script that follows the rules of the brief, not with the C++ program. The files in `tests/expected/` store the program's report format after every number was checked.
-- Actual and Pass/Fail are filled in T18, after the last code PR is merged.
+- Actual and Pass/Fail were filled in T18 by running every command on macOS (g++ Apple clang, C++17) at commit `60b0f72` on 2026-12-06.
 
 | ID | Scenario | Input (command) | Expected | Actual | Pass/Fail |
 | --- | --- | --- | --- | --- | --- |
-| TC01 | Normal: `data/sample` | `bin/p2 data/sample` | 4 sessions; ANON-8821 15 min 3/2/1/1, ANON-8822 11 min 2/0/0/0, ANON-8823 13 min 1/1/0/1, ANON-8824 8 min 1/0/0/0; Views 7, Picks 3, Returns 1, Purchases 2; average 11.75 min; 42.86%, 66.67%, 50.00%; buyers 2 / 4; interest P001 10, P005 9, P003 3, P002 1, P006 1, P007 1; strongest P001 Nike Pegasus 41 | T18 | T18 |
-| TC02 | Interleaved sessions in `full` | `bin/p2 data/full 2>/dev/null \| grep -E 'sessions\)\|^ANON-(9048\|9074) '` | 120 sessions; ANON-9048 30 min 6/3/2/1 and ANON-9074 31 min 5/3/0/3, each in exactly one row | T18 | T18 |
-| TC03 | Missing ENTER or EXIT: ANON-9013, 9047, 9060, 9088 | `bin/p2 data/full 2>/dev/null \| grep -E '^ANON-(9013\|9047\|9060\|9088) \|^Average dwell'` | the four sessions show `n/a`; average 12.66 min over 116 sessions, `excluded: 4` | T18 | T18 |
-| TC04a | Bad lines in `full`: `SCAN`, `25:61`, `P999`, PICK without product | `bin/p2 data/full 2>&1 >/dev/null; echo exit=$?` | 6 warnings with line numbers on `cerr` (products.csv 43, 44; customer_events.csv 787, 788, 789, 790); program continues and exits normally (`exit=0`) | T18 | T18 |
-| TC04b | Bad data in `edge/dirty` | `bin/p2 data/edge/dirty; echo exit=$?` | 2 sessions X1 (EXIT before ENTER) and X2 (no ENTER/EXIT) both `n/a`; `excluded: 2`; no crash, `exit=0` | T18 | T18 |
-| TC05 | Empty data | `bin/p2 data/edge/empty; echo exit=$?` | `0 sessions`, all rates `0.00%`, average `n/a`, `No interest data`, no division by 0, `exit=0` | T18 | T18 |
-| TC06 | Session that enters and exits without viewing: ANON-9005, 9071 | `bin/p2 data/full 2>/dev/null \| grep -E 'sessions\)\|^ANON-(9005\|9071) '` | both counted in the 120 sessions: ANON-9005 2 min and ANON-9071 1 min, all counts 0 | T18 | T18 |
-| TC07a | Equal scores in `sample` | `bin/p2 data/sample 2>/dev/null \| grep -E '^P00(2\|6\|7) '` | P002, P006, P007 (all score 1) in this order | T18 | T18 |
-| TC07b | Equal scores in `full` (score 26) | `bin/p2 data/full 2>/dev/null \| grep -E '^P0(05\|11\|36) '` | P005, P011, P036 (all score 26) in this order | T18 | T18 |
+| TC01 | Normal: `data/sample` | `bin/p2 data/sample` | 4 sessions; ANON-8821 15 min 3/2/1/1, ANON-8822 11 min 2/0/0/0, ANON-8823 13 min 1/1/0/1, ANON-8824 8 min 1/0/0/0; Views 7, Picks 3, Returns 1, Purchases 2; average 11.75 min; 42.86%, 66.67%, 50.00%; buyers 2 / 4; interest P001 10, P005 9, P003 3, P002 1, P006 1, P007 1; strongest P001 Nike Pegasus 41 | Same numbers: rows 15/11/13/8 min with 3/2/1/1, 2/0/0/0, 1/1/0/1, 1/0/0/0; totals 7/3/1/2; average 11.75 min (excluded: 0); 42.86%, 66.67%, 50.00%; 2 / 4; interest P001 10, P005 9, P003 3, P002 1, P006 1, P007 1; `Strongest interest: P001 - Nike Pegasus 41 (score 10)` | PASS |
+| TC02 | Interleaved sessions in `full` | `bin/p2 data/full 2>/dev/null \| grep -E 'sessions\)\|^ANON-(9048\|9074) '` | 120 sessions; ANON-9048 30 min 6/3/2/1 and ANON-9074 31 min 5/3/0/3, each in exactly one row | `(120 sessions)`; ANON-9048 30 min 6/3/2/1; ANON-9074 31 min 5/3/0/3; one row each | PASS |
+| TC03 | Missing ENTER or EXIT: ANON-9013, 9047, 9060, 9088 | `bin/p2 data/full 2>/dev/null \| grep -E '^ANON-(9013\|9047\|9060\|9088) \|^Average dwell'` | the four sessions show `n/a`; average 12.66 min over 116 sessions, `excluded: 4` | the four sessions show `n/a` with their counts; `Average dwell time      : 12.66 min  (excluded: 4)` | PASS |
+| TC04a | Bad lines in `full`: `SCAN`, `25:61`, `P999`, PICK without product | `bin/p2 data/full 2>&1 >/dev/null; echo exit=$?` | 6 warnings with line numbers on `cerr` (products.csv 43, 44; customer_events.csv 787, 788, 789, 790); program continues and exits normally (`exit=0`) | 6 warnings: products.csv lines 43 and 44, customer_events.csv lines 787, 788, 789, 790; the report is still printed; `exit=0` | PASS |
+| TC04b | Bad data in `edge/dirty` | `bin/p2 data/edge/dirty; echo exit=$?` | 2 sessions X1 (EXIT before ENTER) and X2 (no ENTER/EXIT) both `n/a`; `excluded: 2`; no crash, `exit=0` | `(2 sessions)`; X1 and X2 both `n/a`; `excluded: 2`; no crash; `exit=0` | PASS |
+| TC05 | Empty data | `bin/p2 data/edge/empty; echo exit=$?` | `0 sessions`, all rates `0.00%`, average `n/a`, `No interest data`, no division by 0, `exit=0` | `(0 sessions)`; rates `0.00%`; average `n/a`; `No interest data`; `exit=0` | PASS |
+| TC06 | Session that enters and exits without viewing: ANON-9005, 9071 | `bin/p2 data/full 2>/dev/null \| grep -E 'sessions\)\|^ANON-(9005\|9071) '` | both counted in the 120 sessions: ANON-9005 2 min and ANON-9071 1 min, all counts 0 | `(120 sessions)`; ANON-9005 2 min 0/0/0/0; ANON-9071 1 min 0/0/0/0 | PASS |
+| TC07a | Equal scores in `sample` | `bin/p2 data/sample 2>/dev/null \| grep -E '^P00(2\|6\|7) '` | P002, P006, P007 (all score 1) in this order | P002, P006, P007, each with score 1, in this order | PASS |
+| TC07b | Equal scores in `full` (score 26) | `bin/p2 data/full 2>/dev/null \| grep -E '^P0(05\|11\|36) '` | P005, P011, P036 (all score 26) in this order | P005, P011, P036, each with score 26, in this order | PASS |
+
+### Run summary
+
+| Suite | Command | Result |
+| --- | --- | --- |
+| T02b | `g++ -std=c++17 -Wall -Wextra -pedantic tests/test_t02b.cpp -o bin/test_t02b && ./bin/test_t02b` | 17/17 passed |
+| T05 | `... tests/test_t05.cpp -o bin/test_t05 && ./bin/test_t05` | 22/22 passed |
+| T08 | `... tests/test_t08.cpp -o bin/test_t08 && ./bin/test_t08` | 15/15 passed |
+| T09 | `... check_t09.cpp -o bin/check_t09 && ./bin/check_t09` | 5 PASS |
+| T11 | `... tests/test_t11.cpp -o bin/test_t11 && ./bin/test_t11` | 10/10 passed |
+| TC01–TC07 | `bash tests/run_tests.sh` | pass=9 fail=0 |
+
+All builds printed no compiler warnings (`-Wall -Wextra -pedantic`).
+
 
 ## Function tests – T02b
 

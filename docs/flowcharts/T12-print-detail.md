@@ -8,6 +8,44 @@ Input: danh sách phiên (`vector<Session>`), danh sách mức quan tâm (`vecto
 
 Ghi chú: các khoảng trắng căn lề trong chuỗi in ra được rút gọn trong flowchart và mã giả.
 
+## main
+
+Ở T12, `main` thêm các lời gọi `averageDwell`, `sortInterest` và `printReport` ngay sau `computeTotals`.
+
+```cpp
+int main(int argc, char* argv[])
+```
+
+![Flowchart main](T12-main.drawio.png)
+
+Pseudocode:
+
+```
+FUNCTION main(argc, argv)
+    IF argc < 2 THEN
+        IO cerr << "Usage: p2 <data_folder> [--export <file.csv>]"
+        RETURN 1
+    END IF
+    folder = argv[1]
+    CALL ok = loadProducts(folder + "/products.csv", products)
+    IF !ok THEN
+        RETURN 1
+    END IF
+    CALL sortProducts(products)
+    CALL ok = loadEvents(folder + "/customer_events.csv", products, sessions, interests)
+    IF !ok THEN
+        RETURN 1
+    END IF
+    Totals totals
+    CALL computeTotals(sessions, totals)
+    int excluded = 0
+    CALL avg = averageDwell(sessions, excluded)
+    CALL sortInterest(interests)
+    CALL printReport(sessions, totals, avg, excluded, interests, products)
+    RETURN 0
+END FUNCTION
+```
+
 ## joinList
 
 ```cpp

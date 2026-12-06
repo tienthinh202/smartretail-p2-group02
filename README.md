@@ -135,7 +135,7 @@ Test cases TC01–TC07 and their results are in [`tests/test_cases.md`](tests/te
 | T11 | Print session table + totals | `printSessionTable()`, `printTotals()` | Yến | Trâm | yes | [#25](https://github.com/tienthinh202/smartretail-p2-group02/pull/25) |
 | T12 | Print session detail + interest + report | `joinList()`, `printSessionDetail()`, `explainInterest()`, `printInterest()`, `printReport()` | Trâm | Yến | yes | |
 | T13 | Extension `--export` | `exportCsv()` | Triển | Kiên | yes | |
-| T14 | Test cases TC01–TC07 (Expected) | `tests/test_cases.md`, `tests/expected/`, `tests/run_tests.sh` | Yến | Trâm | not needed | |
+| T14 | Test cases TC01–TC07 (Expected) | `tests/test_cases.md`, `tests/expected/`, `tests/run_tests.sh` | Yến | Trâm | not needed | [#26](https://github.com/tienthinh202/smartretail-p2-group02/pull/26) |
 | T15 | Architecture document | `docs/architecture.md` | Trâm | Triển | not needed | [#15](https://github.com/tienthinh202/smartretail-p2-group02/pull/15) |
 | T16 | Slides | `docs/slides.pdf` | Kiên | Triển | not needed | |
 | T17 | README sections + AI declaration | `README.md`, `.gitignore` | Triển | Kiên | not needed | [#14](https://github.com/tienthinh202/smartretail-p2-group02/pull/14) |

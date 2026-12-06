@@ -27,3 +27,4 @@ Session X2
 Interest score
 P001 | Nike Pegasus 41 | 1 | 1 view x1 + 0 pick x3 - 0 return x1 + 0 purchase x5 = 1
 Strongest interest: P001 - Nike Pegasus 41 (score 1)
+exit=0

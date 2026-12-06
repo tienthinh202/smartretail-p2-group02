@@ -1,0 +1,2 @@
+*.sh text eol=lf
+tests/expected/*.txt text eol=lf

@@ -40,7 +40,7 @@ Chương trình chia thành 5 phần, mỗi phần lo một việc.
 | Đọc và kiểm tra dữ liệu | Tách dòng CSV, loại dòng sai số cột hoặc trùng `product_id`, kiểm tra từng sự kiện, đổi giờ HH:MM thành số phút | `splitCsv`, `containsProduct`, `loadProducts`, `toMinutes`, `isValidEvent`, `checkEventLine`, `loadEvents` |
 | Tra cứu sản phẩm | Sắp xếp sản phẩm theo `id` và tìm theo `id` bằng tìm nhị phân đệ quy | `sortProducts`, `binarySearch`, `findProduct` |
 | Tổng hợp số liệu | Gom sự kiện theo phiên, tính thời gian lưu lại, tính tổng hợp và mức quan tâm theo sản phẩm, sắp xếp mức quan tâm | `findOrCreateSession`, `applyEvent`, `dwellTime`, `averageDwell`, `percent`, `computeTotals`, `findOrCreateInterest`, `addInterest`, `comesBefore`, `sortInterest` |
-| Xuất kết quả | In bảng phiên, số liệu tổng hợp, chi tiết từng phiên, mức quan tâm và ghép thành báo cáo; xuất CSV | `printSessionTable`, `printTotals`, `joinList`, `printSessionDetail`, `explainInterest`, `printInterest`, `printReport`, `exportCsv` |
+| Xuất kết quả | In bảng phiên, số liệu tổng hợp, chi tiết từng phiên, mức quan tâm và ghép thành báo cáo; xuất CSV | `printSessionTable`, `printTotals`, `joinList`, `printSessionDetail`, `explainInterest`, `printInterest`, `printReport`, `exportCsv`, `isInputFile` |
 
 ## 4. Cấu trúc dữ liệu
 
@@ -89,6 +89,7 @@ main
 │   └── printInterest
 │       ├── explainInterest
 │       └── findProduct
+├── isInputFile                   (chỉ khi có --export, trước khi đọc dữ liệu)
 └── exportCsv                     (chỉ khi có --export)
     └── dwellTime
 ```

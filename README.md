@@ -47,7 +47,7 @@ The report is printed to `cout`:
 - the interest score table and the product with the strongest interest, with its name.
 Warnings and errors go to `cerr`. A bad line is skipped with a warning that includes the file name and line number. A missing file or a missing argument prints an error, and the program exits with code `1`.
  
-Extension: `--export <file.csv>` writes the session table to CSV with header `session_id,dwell_min,view,pick,return,purchase`. An `n/a` session leaves `dwell_min` empty.
+Extension: `--export <file.csv>` writes the session table to CSV with header `session_id,dwell_min,view,pick,return,purchase`. An `n/a` session leaves `dwell_min` empty. The export file must not be an input file: names `products.csv`, `customer_events.csv` and `identity_links.csv` are refused in any letter case (and with a trailing dot or space), and so is any other name for the data folder's own input files, so input data is never overwritten.
  
 ## 3. Build and run
  
@@ -95,6 +95,14 @@ mkdir -p bin
 g++ -std=c++17 -Wall -Wextra -pedantic tests/test_t11.cpp -o bin/test_t11
 ./bin/test_t11
 ```
+
+Unit tests for `exportCsv` and the `--export` option:
+
+```bash
+mkdir -p bin
+g++ -std=c++17 -Wall -Wextra -pedantic tests/test_t13.cpp -o bin/test_t13
+./bin/test_t13
+```
  
 Test cases TC01–TC07 and their results are in [`tests/test_cases.md`](tests/test_cases.md). Flowcharts and pseudocode for every code task are in [`docs/flowcharts/`](docs/flowcharts/).
  
@@ -134,7 +142,7 @@ Test cases TC01–TC07 and their results are in [`tests/test_cases.md`](tests/te
 | T10 | Sort interest scores | `comesBefore()`, `sortInterest()` | Trâm | Triển | yes | [#20](https://github.com/tienthinh202/smartretail-p2-group02/pull/20) |
 | T11 | Print session table + totals | `printSessionTable()`, `printTotals()` | Yến | Trâm | yes | [#25](https://github.com/tienthinh202/smartretail-p2-group02/pull/25) |
 | T12 | Print session detail + interest + report | `joinList()`, `printSessionDetail()`, `explainInterest()`, `printInterest()`, `printReport()` | Trâm | Yến | yes | [#23](https://github.com/tienthinh202/smartretail-p2-group02/pull/23) |
-| T13 | Extension `--export` | `exportCsv()` | Triển | Kiên | yes | |
+| T13 | Extension `--export` | `exportCsv()` | Triển | Kiên | yes | [#28](https://github.com/tienthinh202/smartretail-p2-group02/pull/28) |
 | T14 | Test cases TC01–TC07 (Expected) | `tests/test_cases.md`, `tests/expected/`, `tests/run_tests.sh` | Yến | Trâm | not needed | [#26](https://github.com/tienthinh202/smartretail-p2-group02/pull/26) |
 | T15 | Architecture document | `docs/architecture.md` | Trâm | Triển | not needed | [#15](https://github.com/tienthinh202/smartretail-p2-group02/pull/15) |
 | T16 | Slides | `docs/slides.pdf` | Kiên | Triển | not needed | |

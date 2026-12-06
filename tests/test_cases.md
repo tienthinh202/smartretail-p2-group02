@@ -322,3 +322,62 @@ Building `src/main.cpp` and `tests/test_t11.cpp` with `-std=c++17 -Wall -Wextra 
 
 The Purchase column is 2 spaces wider than the brief's sample output; the brief allows different alignment. `printSessionTable()` and `printTotals()` are called by `printReport()` (T12), so the full report on `data/sample`, `data/full` and `data/edge` is checked after T12 is merged (T14, T18).
 
+
+## Function tests – T13
+
+- Tested on: 2026-12-06
+- Environment: Windows, g++ (MSYS2 UCRT64)
+- Related PR: T13 (`feature/t13-export`)
+- Test harness: `tests/test_t13.cpp`
+- Result: 25/25 tests passed (T13-16 to T13-25 added after Kiên's two reviews on PR #28).
+- Compilation: no errors or warnings with `-std=c++17 -Wall -Wextra -pedantic`.
+
+### How to run
+
+```bash
+mkdir -p bin
+g++ -std=c++17 -Wall -Wextra -pedantic tests/test_t13.cpp -o bin/test_t13
+./bin/test_t13
+```
+
+Run it from the repository root: the harness reads `data/sample`, `data/full`, `data/edge/dirty` and `data/edge/empty`, and writes a temporary file `bin/test_t13_out.csv`, which it deletes at the end.
+T13-01 to T13-06 call `exportCsv()` directly. T13-07 to T13-15 call the program's `main()` with command-line arguments, capturing `cout` and `cerr`.
+The `Error: cannot write no_such_folder/out.csv` line printed during T13-06 is expected.
+
+### Results
+
+| ID | Scenario | Expected | Actual | Pass/Fail |
+| --- | --- | --- | --- | --- |
+| T13-01 | No sessions | returns true, file has the header only | same | PASS |
+| T13-02 | Valid dwell 10:00 → 10:15 | `ANON-8821,15,3,2,1,1` | same | PASS |
+| T13-03 | Missing ENTER, missing EXIT | `dwell_min` empty: `A,,1,0,0,0` and `B,,0,1,0,0` | same | PASS |
+| T13-04 | EXIT before ENTER | `X1,,0,0,0,0` | same | PASS |
+| T13-05 | ENTER and EXIT at the same minute | `Z,0,0,0,0,0` (0, not empty) | same | PASS |
+| T13-06 | Folder does not exist | returns false, `Error: cannot write ...` on `cerr` | same | PASS |
+| T13-07 | `p2 data/sample --export <file>` | exit 0; header + 4 rows: 8821 15, 8822 11, 8823 13, 8824 8 min | same | PASS |
+| T13-08 | Report with and without `--export` | `cout` output identical | identical | PASS |
+| T13-09 | `data/full --export` | exit 0, 121 lines (header + 120 sessions) | 121 lines | PASS |
+| T13-10 | `data/full`: n/a sessions (TC03) | only ANON-9060, 9013, 9047, 9088 have an empty `dwell_min` | same | PASS |
+| T13-11 | `data/edge/dirty --export` | exit 0; `X1,,0,0,0,0` and `X2,,1,0,0,0` | same | PASS |
+| T13-12 | `data/edge/empty --export` | exit 0, header only | same | PASS |
+| T13-13 | `--export` without a file name | exit 1, usage on `cerr` | same | PASS |
+| T13-14 | Unknown option `--csv` | exit 1, usage on `cerr` | same | PASS |
+| T13-15 | `--export no_such_folder/out.csv` | exit 1, `Error: cannot write no_such_folder/out.csv` | same | PASS |
+| T13-16 | `--export ""` (empty file name) | exit 1, usage on `cerr` | same | PASS |
+| T13-17 | `--export bin/products.csv` | exit 1, `Error: --export must not overwrite an input file: bin/products.csv`; no report, no file written | same | PASS |
+| T13-18 | `--export bin\customer_events.csv` (backslash) | exit 1, same error; no report, no file written | same | PASS |
+| T13-19 | `--export bin/identity_links.csv` | exit 1, same error; no report, no file written | same | PASS |
+
+| T13-20 | `--export bin/t13_in/PRODUCTS.CSV` (copy of `data/sample` in `bin/t13_in`) | exit 1, input-file error; `products.csv` unchanged | same | PASS |
+| T13-21 | `--export bin/t13_in/Customer_Events.Csv` | exit 1, input-file error; `products.csv` unchanged | same | PASS |
+| T13-22 | `--export "bin/t13_in/products.csv."` (trailing dot) | exit 1, input-file error; `products.csv` unchanged | same | PASS |
+| T13-23 | `--export "bin/t13_in/products.csv "` (trailing space) | exit 1, input-file error; `products.csv` unchanged | same | PASS |
+| T13-24 | `--export bin/t13_in/other.csv`, a hard link to `bin/t13_in/products.csv` | exit 1 (caught by `filesystem::equivalent`); `products.csv` unchanged | same | PASS |
+| T13-25 | `--export bin/t13_in/report.csv` (normal name in the data folder) | exit 0, header + 4 rows | same | PASS |
+
+T13-17 to T13-25 only use paths under `bin/` (T13-20 to T13-25 work on a copy of `data/sample` in `bin/t13_in`, deleted at the end), so the real files in `data/` are never at risk even if the check failed.
+The `fout.fail()` check after writing (Kiên's review, point 4) cannot be triggered from a portable test; it was checked manually on Linux with `--export /dev/full`, which prints `Error: failed while writing /dev/full` and exits with 1.
+
+```text
+Result: 25/25 tests passed
+```

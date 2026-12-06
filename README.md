@@ -95,6 +95,14 @@ mkdir -p bin
 g++ -std=c++17 -Wall -Wextra -pedantic tests/test_t11.cpp -o bin/test_t11
 ./bin/test_t11
 ```
+
+Unit tests for `exportCsv` and the `--export` option:
+
+```bash
+mkdir -p bin
+g++ -std=c++17 -Wall -Wextra -pedantic tests/test_t13.cpp -o bin/test_t13
+./bin/test_t13
+```
  
 Test cases TC01–TC07 and their results are in [`tests/test_cases.md`](tests/test_cases.md). Flowcharts and pseudocode for every code task are in [`docs/flowcharts/`](docs/flowcharts/).
  

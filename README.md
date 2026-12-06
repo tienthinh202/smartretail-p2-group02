@@ -121,7 +121,7 @@ Test cases TC01–TC07 and their results are in [`tests/test_cases.md`](tests/te
 | T04 | Sort + recursive binary search | `sortProducts()`, `binarySearch()`, `findProduct()` | Trâm | Kiên | yes | [#10](https://github.com/tienthinh202/smartretail-p2-group02/pull/10) |
 | T05 | Read and validate customer_events.csv | `isValidEvent()`, `checkEventLine()`, `loadEvents()` | Triển | Yến | yes | [#16](https://github.com/tienthinh202/smartretail-p2-group02/pull/16) |
 | T06 | Group events into sessions | `findOrCreateSession()`, `applyEvent()` | Kiên | Triển | yes | [#12](https://github.com/tienthinh202/smartretail-p2-group02/pull/12) |
-| T07 | Dwell time + average | `dwellTime()`, `averageDwell()` | Kiên | Trâm | yes | |
+| T07 | Dwell time + average | `dwellTime()`, `averageDwell()` | Kiên | Trâm | yes | | [#22](https://github.com/tienthinh202/smartretail-p2-group02/pull/22) |
 | T08 | Conversion rates + store totals | `percent()`, `computeTotals()` | Yến | Kiên | yes | [#17](https://github.com/tienthinh202/smartretail-p2-group02/pull/17) |
 | T09 | Interest score per product | `findOrCreateInterest()`, `addInterest()` | Kiên | Yến | yes | |
 | T10 | Sort interest scores | `comesBefore()`, `sortInterest()` | Trâm | Triển | yes | [#20](https://github.com/tienthinh202/smartretail-p2-group02/pull/20) |

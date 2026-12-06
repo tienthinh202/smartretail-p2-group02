@@ -165,22 +165,24 @@ AI use is declared in each Pull Request ("AI tools / references") and summarised
 
 | Task | Member | AI tool | Used for |
 |---|---|---|---|
-| T01 | Triển | Claude | Planning the task split; Git/GitHub workflow, `.gitignore` and the PR template |
-| T02a, T02b | Yến | See [#3](https://github.com/tienthinh202/smartretail-p2-group02/pull/3), [#7](https://github.com/tienthinh202/smartretail-p2-group02/pull/7), [#13](https://github.com/tienthinh202/smartretail-p2-group02/pull/13), [#19](https://github.com/tienthinh202/smartretail-p2-group02/pull/19) | Declared in each PR |
+| T01 | Triển | Claude | Planning the task split (including splitting T02 into T02a/T02b, #4); Git/GitHub workflow, `.gitignore`, folder skeleton and the PR template |
+| T02a | Yến | ChatGPT, Claude, GitHub Copilot | ChatGPT and Claude: explaining the requirements and reviewing the pseudocode and flowchart (edited in draw.io). Copilot: commit message and PR description |
+| T02b | Yến | ChatGPT | Supporting and identifying errors, generating the test harness `tests/test_t02b.cpp`; Yến ran the tests and checked the results |
 | T03 | Triển | Claude | Suggested the structs, `splitCsv`, `containsProduct`, `loadProducts` and `main`; drew the T03 flowcharts |
 | T04 | Trâm | Claude | Suggested the code, pseudocode and flowcharts of `sortProducts`, `binarySearch` and `findProduct`; built, tested and checked against the flowcharts by Trâm |
 | T05 | Triển | Claude | Suggested `isValidEvent`, `checkEventLine`, `loadEvents` and the 22 unit tests; drew the T05 flowcharts; applied Yến's review fixes |
-| T06 | Kiên | ChatGPT, Claude See [#12](https://github.com/tienthinh202/smartretail-p2-group02/pull/12) | ChatGPT: PR preparation and reviewing the task implementation. Claude: guidance in building the code and the flowcharts |
-| T07 | Kiên | See [#22](https://github.com/tienthinh202/smartretail-p2-group02/pull/22) | Declared in the PR |
-| T08 | Yến | See [#17](https://github.com/tienthinh202/smartretail-p2-group02/pull/17) | Declared in the PR |
-| T09 | Kiên | Claude See [#24](https://github.com/tienthinh202/smartretail-p2-group02/pull/24) | The code of `findOrCreateInterest`, `addInterest`, the `addInterest` call in `loadEvents` and the updated T05 flowchart came from a kit Triển prepared with Claude; Kiên added the flowcharts, tests and PR |
+| T06 | Kiên | ChatGPT, Claude | ChatGPT: PR preparation and reviewing the implementation; for the flowchart fix (#21), checking flowchart consistency and resizing the PNG. Claude: guidance in building the code and the flowcharts |
+| T07 | Kiên | Claude, ChatGPT | Claude: guidance in building the code. ChatGPT: checking for errors and helping test the code |
+| T08 | Yến | ChatGPT, Claude | ChatGPT: explanations, pseudocode and flowchart guidance, test planning and verification commands. Claude: checking and testing the code |
+| T09 | Kiên | Claude, ChatGPT | Claude: building the code (including the `loadEvents` integration from a kit Triển prepared with Claude) and organising the flowcharts. ChatGPT: checking for errors |
 | T10 | Trâm | Claude | Suggested the code, pseudocode and flowcharts of `comesBefore` and `sortInterest`; built, tested and checked against the flowcharts by Trâm |
-| T11 | Yến | See [#25](https://github.com/tienthinh202/smartretail-p2-group02/pull/25) | Declared in the PR |
+| T11 | Yến | Claude, ChatGPT | Claude: specification text, corrections to the pseudocode, review of the draw.io flowcharts, guidance on the C++ of `printSessionTable` and `printTotals`. ChatGPT: extra test T11-10 and a draft of the T11 section of `tests/test_cases.md` |
 | T12 | Trâm | Claude | Suggested the code, pseudocode and flowcharts of the five T12 functions and a temporary test program; built, run on `data/sample`, `data/full`, `data/edge/empty` and checked by Trâm |
 | T13 | Triển | Claude | Suggested `exportCsv`, `isInputFile`, the `--export` handling in `main` and the 25 unit tests; drew the T13 flowcharts; helped apply Kiên's two reviews |
-| T14, T18 | Yến | See [#26](https://github.com/tienthinh202/smartretail-p2-group02/pull/26), [#27](https://github.com/tienthinh202/smartretail-p2-group02/pull/27) | Declared in each PR |
+| T14 | Yến | Claude | Reading the brief, computing the expected values with a separate script, `tests/run_tests.sh`, the files in `tests/expected/` and the TC table |
 | T15 | Trâm | Claude | Drafted `docs/architecture.md`; corrected and updated by Trâm after review |
 | T17 | Triển | Claude | Suggested the README sections and this declaration |
+| T18 | Yến | Claude | Wording of the Actual column, the run summary table and the helper script that runs all test suites |
 | Reviews | Triển | Claude | Helped check teammates' PRs (building, running tests, comparing flowcharts with code) and draft review comments |
 
 References: P2 brief and submission guide (lecturer), course slides for sessions 1–7, [cppreference.com](https://en.cppreference.com/) (`ifstream`, `ofstream`, `getline`, `string::substr`, `string::find_last_of`, `fixed`, `setprecision`, `std::filesystem::equivalent`), [draw.io](https://app.diagrams.net/) for flowcharts.

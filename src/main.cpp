@@ -334,7 +334,38 @@ int findOrCreateSession(vector<Session>& sessions,
         }
     }
 // ===== T07 – dwellTime, averageDwell (Kien) =====
+int dwellTime(const Session& s) {
+    if (s.enter == -1 || s.exit == -1) {
+        return -1;                          // ENTER or EXIT was never seen
+    }
+    if (s.exit < s.enter) {
+        return -1;                          // EXIT before ENTER
+    }
+    return s.exit - s.enter;
+}
 
+double averageDwell(const vector<Session>& sessions, int& excluded) {
+    int sum = 0;
+    int count = 0;
+    excluded = 0;
+    int i = 0;
+
+    while (i < (int)sessions.size()) {
+        int d = dwellTime(sessions[i]);
+        if (d == -1) {
+            excluded = excluded + 1;        // not counted in the average
+        } else {
+            sum = sum + d;
+            count = count + 1;
+        }
+        i = i + 1;
+    }
+
+    if (count == 0) {
+        return -1.0;                        // no valid session
+    }
+    return (double)sum / count;
+}
 // ===== T08 – percent, computeTotals (Yen) =====
 double percent(int a, int b) {
     if (b == 0) {
@@ -408,6 +439,52 @@ void sortInterest(vector<Interest>& v) {
 }
 
 // ===== T11 – printSessionTable, printTotals (Yen) =====
+void printSessionTable(const vector<Session>& sessions) {
+    cout << "STORE JOURNEY REPORT  (" << sessions.size() << " sessions)" << endl;
+    cout << "--------------------------------" << endl;
+    cout << left << setw(13) << "Session" << setw(10) << "Dwell"
+         << right << setw(4) << "View" << setw(6) << "Pick"
+         << setw(8) << "Return" << setw(10) << "Purchase" << endl;
+
+    int i = 0;
+    while (i < (int)sessions.size()) {
+        int dwell = dwellTime(sessions[i]);
+        string dwellText;
+
+        if (dwell == -1) {
+            dwellText = "n/a";
+        } else {
+            dwellText = to_string(dwell) + " min";
+        }
+
+        cout << left << setw(13) << sessions[i].id << setw(10) << dwellText
+             << right << setw(4) << sessions[i].views << setw(6) << sessions[i].picks
+             << setw(8) << sessions[i].returns << setw(10) << sessions[i].purchases << endl;
+
+        i = i + 1;
+    }
+}
+
+void printTotals(const Totals& t, double avg, int excluded) {
+    cout << fixed << setprecision(2);
+
+    cout << "TOTALS" << endl;
+    cout << "Views: " << t.views << "   Picks: " << t.picks
+         << "   Returns: " << t.returns << "   Purchases: " << t.purchases << endl;
+
+    if (avg < 0) {
+        cout << "Average dwell time      : n/a"
+             << "  (excluded: " << excluded << ")" << endl;
+    } else {
+        cout << "Average dwell time      : " << avg << " min"
+             << "  (excluded: " << excluded << ")" << endl;
+    }
+
+    cout << "View-to-Pick conversion : " << t.viewToPick << "%" << endl;
+    cout << "Pick-to-Purchase        : " << t.pickToPurchase << "%" << endl;
+    cout << "Store conversion rate   : " << t.conversion << "%" << endl;
+    cout << "Buyers / sessions       : " << t.buyers << " / " << t.sessions << endl;
+}
 
 // ===== T12 – joinList, printSessionDetail, explainInterest, printInterest, printReport (Tram) =====
 string joinList(const vector<string>& list) {

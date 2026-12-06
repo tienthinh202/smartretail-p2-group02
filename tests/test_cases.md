@@ -200,3 +200,30 @@ The `Error:` and `Warning:` lines printed between the results are expected: T05-
 ```text
 Result: 22/22 tests passed
 ```
+## Function tests – T09
+
+### How to run
+
+```bash
+g++ -std=c++17 -Wall -Wextra -pedantic check_t09.cpp -o bin/check_t09.exe
+./bin/check_t09.exe
+```
+
+### Results
+
+| ID | Scenario | Expected | Actual | Pass/Fail |
+| --- | --- | --- | --- | --- |
+| T09-01 | Repeated product ID | Reuse existing index | Same index | PASS |
+| T09-02 | ENTER, EXIT and unknown events | No interest records created | 0 records | PASS |
+| T09-03 | RETURN only | Negative score of -1 | -1 | PASS |
+| T09-04 | VIEW, PICK, RETURN and PURCHASE on the same product | Score = 8, each counter = 1 | Score = 8, each counter = 1 | PASS |
+| T09-05 | Different product IDs | Independent scores | P001 = 8, P002 = 1 | PASS |
+| T09-06 | data/sample | 6 products, P001 = 10, P005 = 9, P003 = 3 | Same as expected | PASS |
+| T09-07 | data/full | 40 products with correct counters and scores | 40 products | PASS |
+| T09-08 | data/edge/empty | No interest records | 0 records | PASS |
+| T09-09 | data/edge/dirty | Only valid product events contribute | 1 product | PASS |
+
+### Scope
+
+The tests verify product lookup, record creation, interest scoring,
+negative scores, ignored events and integration with loadEvents().

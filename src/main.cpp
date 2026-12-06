@@ -266,8 +266,7 @@ bool checkEventLine(const vector<string>& f, const vector<Product>& products, in
     return true;
 }
 
-// interests is filled by addInterest() in T09, so its name is left out here for now
-bool loadEvents(const string& path, const vector<Product>& products, vector<Session>& sessions, vector<Interest>&) {
+bool loadEvents(const string& path, const vector<Product>& products, vector<Session>& sessions, vector<Interest>& interests) {
     ifstream fin(path);
     if (!fin) {
         cerr << "Error: cannot open " << path << endl;
@@ -290,6 +289,7 @@ bool loadEvents(const string& path, const vector<Product>& products, vector<Sess
             } else {
                 int idx = findOrCreateSession(sessions, fields[0]);
                 applyEvent(sessions[idx], fields[2], minutes, fields[3]);
+                addInterest(interests, fields[3], fields[2]);
             }
         }
     }
@@ -408,6 +408,44 @@ void computeTotals(const vector<Session>& sessions, Totals& t) {
 }
 
 // ===== T09 – findOrCreateInterest, addInterest (Kien) =====
+int findOrCreateInterest(vector<Interest>& interests, const string& pid) {
+    int i = 0;
+
+    while (i < (int)interests.size()) {
+        if (interests[i].productId == pid) {
+            return i;                       // product already has a row
+        }
+        i = i + 1;
+    }
+
+    Interest it;                            // not found: create a new row
+    it.productId = pid;
+    interests.push_back(it);
+
+    return (int)interests.size() - 1;       // index of the new row
+}
+
+void addInterest(vector<Interest>& interests, const string& pid, const string& ev) {
+    if (ev != "VIEW" && ev != "PICK" && ev != "RETURN" && ev != "PURCHASE") {
+        return;                             // ENTER / EXIT have no product
+    }
+
+    int idx = findOrCreateInterest(interests, pid);
+
+    if (ev == "VIEW") {
+        interests[idx].views = interests[idx].views + 1;
+        interests[idx].score = interests[idx].score + 1;
+    } else if (ev == "PICK") {
+        interests[idx].picks = interests[idx].picks + 1;
+        interests[idx].score = interests[idx].score + 3;
+    } else if (ev == "RETURN") {
+        interests[idx].returns = interests[idx].returns + 1;
+        interests[idx].score = interests[idx].score - 1;
+    } else if (ev == "PURCHASE") {
+        interests[idx].purchases = interests[idx].purchases + 1;
+        interests[idx].score = interests[idx].score + 5;
+    }
+}
 
 // ===== T10 – comesBefore, sortInterest (Tram) =====
 bool comesBefore(const Interest& a, const Interest& b){

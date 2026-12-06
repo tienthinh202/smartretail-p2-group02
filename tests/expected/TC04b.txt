@@ -1,0 +1,29 @@
+STORE JOURNEY REPORT  (2 sessions)
+--------------------------------
+Session      Dwell     View  Pick  Return  Purchase
+X1           n/a          0     0       0         0
+X2           n/a          1     0       0         0
+
+TOTALS
+Views: 1   Picks: 0   Returns: 0   Purchases: 0
+Average dwell time      : n/a  (excluded: 2)
+View-to-Pick conversion : 0.00%
+Pick-to-Purchase        : 0.00%
+Store conversion rate   : 0.00%
+Buyers / sessions       : 0 / 2
+
+Session detail
+Session X1
+  Viewed:   -
+  Picked:   -
+  Returned: -
+  Bought:   -
+Session X2
+  Viewed:   P001
+  Picked:   -
+  Returned: -
+  Bought:   -
+
+Interest score
+P001 | Nike Pegasus 41 | 1 | 1 view x1 + 0 pick x3 - 0 return x1 + 0 purchase x5 = 1
+Strongest interest: P001 - Nike Pegasus 41 (score 1)

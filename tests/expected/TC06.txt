@@ -1,0 +1,3 @@
+STORE JOURNEY REPORT  (120 sessions)
+ANON-9005    2 min        0     0       0         0
+ANON-9071    1 min        0     0       0         0

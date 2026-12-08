@@ -141,7 +141,7 @@ Do not commit directly to `main` and do not use `git push --force` on shared bra
 |---|---|---|---|---|---|---|
 | T01 | Repo skeleton + README | `.gitignore`, PR template, `README.md` | Triển (tienthinh202) | Yến (mickeyy08) | not needed | [#2](https://github.com/tienthinh202/smartretail-p2-group02/pull/2) |
 | T02a | Flowchart + pseudocode of core function (M1) | `docs/flowcharts/T02-to-minutes.md` | Yến (mickeyy08) | Triển (tienthinh202) | yes | [#3](https://github.com/tienthinh202/smartretail-p2-group02/pull/3) |
-| T02b | Convert HH:MM to minutes (code) | `toMinutes` | Yến (mickeyy08) | Triển (tienthinh202) | yes | [#7](https://github.com/tienthinh202/smartretail-p2-group02/pull/7), [#13](https://github.com/tienthinh202/smartretail-p2-group02/pull/13) (code fix), [#19](https://github.com/tienthinh202/smartretail-p2-group02/pull/19) (flowchart fix) |
+| T02b | Convert HH:MM to minutes (code) - **core function** | `toMinutes` | Yến (mickeyy08) | Triển (tienthinh202) | yes | [#7](https://github.com/tienthinh202/smartretail-p2-group02/pull/7), [#13](https://github.com/tienthinh202/smartretail-p2-group02/pull/13) (code fix), [#19](https://github.com/tienthinh202/smartretail-p2-group02/pull/19) (flowchart fix) |
 | T03 | Structs + read products.csv + main | `splitCsv`, `containsProduct`, `loadProducts`, `main` | Triển (tienthinh202) | Trâm (Katherine1810) | yes | [#8](https://github.com/tienthinh202/smartretail-p2-group02/pull/8) |
 | T04 | Sort + recursive binary search | `sortProducts`, `binarySearch`, `findProduct` | Trâm (Katherine1810) | Kiên (Sam649-hub) | yes | [#10](https://github.com/tienthinh202/smartretail-p2-group02/pull/10), [#18](https://github.com/tienthinh202/smartretail-p2-group02/pull/18) (flowchart doc fix) |
 | T05 | Read and validate customer_events.csv | `isValidEvent`, `checkEventLine`, `loadEvents` | Triển (tienthinh202) | Yến (mickeyy08) | yes | [#16](https://github.com/tienthinh202/smartretail-p2-group02/pull/16) |
@@ -155,7 +155,7 @@ Do not commit directly to `main` and do not use `git push --force` on shared bra
 | T13 | Extension `--export` | `exportCsv`, `isInputFile`, `--export` in `main` | Triển (tienthinh202) | Kiên (Sam649-hub) | yes | [#28](https://github.com/tienthinh202/smartretail-p2-group02/pull/28) |
 | T14 | Test cases TC01–TC07 (Expected) | `tests/test_cases.md`, `tests/expected/`, `tests/run_tests.sh` | Yến (mickeyy08) | Trâm (Katherine1810) | not needed | [#26](https://github.com/tienthinh202/smartretail-p2-group02/pull/26) |
 | T15 | Architecture document | `docs/architecture.md` | Trâm (Katherine1810) | Triển (tienthinh202) | not needed | [#15](https://github.com/tienthinh202/smartretail-p2-group02/pull/15) |
-| T16 | Slides | `docs/slides.pdf` | Kiên (Sam649-hub) | Triển (tienthinh202) | not needed | |
+| T16 | Slides | `docs/slides.pdf` | Triển (tienthinh202) | Kiên (Sam649-hub) | not needed | [#31](https://github.com/tienthinh202/smartretail-p2-group02/pull/31) |
 | T17 | README sections + AI declaration | `README.md`, `.gitignore` | Triển (tienthinh202) | Kiên (Sam649-hub) | not needed | [#14](https://github.com/tienthinh202/smartretail-p2-group02/pull/14) |
 | T18 | Run all tests, fill Actual + Pass/Fail | `tests/test_cases.md` | Yến (mickeyy08) | Kiên (Sam649-hub) | not needed | [#27](https://github.com/tienthinh202/smartretail-p2-group02/pull/27) |
 
@@ -192,5 +192,5 @@ References: P2 brief and submission guide (lecturer), course slides for sessions
 | M1 – Team setup | Sat 21/11, 23:59 | Public repo, locked `main`, invitations, repo skeleton + PR template, task assignment table (core function owner) | Done |
 | M2 – Struct + flowchart | Thu 03/12, 23:59 | Read CSV files into vectors of structs, skip bad lines with warnings; core function flowchart + pseudocode; draft `docs/architecture.md`; each member ≥ 1 merged code PR | Done |
 | M3 – Sample correct | Sun 06/12, 23:59 | `data/sample` matches expected output (TC01); `tests/test_cases.md` TC01–TC07 with Expected; each member ≥ 2 merged code PRs | Done: TC01–TC07 pass 9/9; merged code PRs: Triển #8, #16, #28; Yến #7, #17, #25; Trâm #10, #20, #23; Kiên #12, #22, #24 |
-| FINAL – Tag `final` | Wed 09/12, 23:59 | Tag `final` on `main`; all 4 products; Actual column filled; `docs/slides.pdf` | In progress: Actual + Pass/Fail filled (T18, #27); extension `--export` merged (T13, #28); T16 slides and tag `final` remaining |
+| FINAL – Tag `final` | Tue 08/12, 23:59 | Tag `final` on `main`; all 4 products; Actual column filled; `docs/slides.pdf` | Done: Actual + Pass/Fail filled (T18, #27); extension `--export` merged (T13, #28); `docs/slides.pdf` (T16, #31); tag `final` on `main` |
 | REPORT – Presentation & cross viva | TBA (in class) | 5–10 min presentation + demo on `data/full`; cross viva | – |
